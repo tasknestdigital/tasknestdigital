@@ -1,131 +1,90 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TaskNest Digital Service — Sabhi Online Seva Ek Jagah</title>
-<meta name="description" content="PAN, Voter ID, Ayushman, Ration Card, Certificates, Exam Forms, IGNOU, Excel aur sabhi CSC online seva ek hi website par.">
-<style>
-:root{--blue:#0b4f9c;--sky:#e8f3ff;--green:#078a4b;--orange:#ff7a1a;--ink:#17233b;--mut:#5c6b82;--line:#dbe6f3;--bg:#f7faff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
-.logo{font-size:24px;font-weight:900;color:var(--blue)}.logo span{color:var(--orange)}nav{margin-left:auto;display:flex;gap:18px;font-weight:650;color:var(--mut)}
-.btn{display:inline-block;background:var(--green);color:#fff!important;padding:11px 18px;border-radius:999px;font-weight:800;border:0;cursor:pointer}.btn.blue{background:var(--blue)}.btn.orange{background:var(--orange)}
-.hero{background:linear-gradient(135deg,#073b78,#0b6ed1 55%,#0aa06e);color:#fff;padding:64px 0 54px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:10px 0}.hero p{font-size:19px;max-width:760px;color:#e6f2ff}
-.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:7px 12px;border-radius:999px;font-weight:700}
-.search{margin-top:26px;background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;max-width:760px}.search input{flex:1;border:0;outline:0;font-size:17px;padding:12px;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.stat{background:#ffffff18;border:1px solid #ffffff33;border-radius:16px;padding:16px}.stat b{font-size:26px;display:block}
-section{padding:52px 0}h2{font-size:34px;margin:0 0 8px}.sub{color:var(--mut);margin:0 0 24px;font-size:17px}
-.cats{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}.chip{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700}.chip.on{background:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #0b4f9c0d}.icon{font-size:32px}.card h3{margin:10px 0 6px;font-size:20px}.card p{color:var(--mut);line-height:1.5}.price{font-weight:900;color:var(--green)}.card button{margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}.num{width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:20px}
-.formbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.formbox label{font-weight:750}.formbox input,.formbox select,.formbox textarea{width:100%;margin-top:6px;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit}.full{grid-column:1/-1}
-.warn{background:#fff4e5;border:1px solid #ffd29a;padding:16px;border-radius:16px;line-height:1.55}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}summary{font-weight:850;cursor:pointer}
-footer{background:#0b203d;color:#dbeafe;padding:38px 0;line-height:1.6}.float{position:fixed;right:18px;bottom:18px;box-shadow:0 12px 30px #0003}
-dialog{border:0;border-radius:20px;max-width:560px;width:92%;padding:26px}dialog::backdrop{background:#0008}
-@media(max-width:820px){nav{display:none}.grid,.steps,.stats,.formbox{grid-template-columns:1fr}.search{flex-direction:column}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="logo" href="#">Task<span>Nest</span></a>
-<nav><a href="#services">Services</a><a href="#process">Process</a><a href="#order">Order Karein</a><a href="#faq">FAQ</a></nav>
-<a class="btn" id="topWa" target="_blank">WhatsApp</a></div></header>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabhi CSC Seva Ek Jagah | TaskNest Digital Service</title><meta name="description" content="PAN, Voter ID, Ayushman, Ration Card, Certificates, Exam Forms, IGNOU, Excel aur sabhi CSC online seva ek hi website par.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20seva%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
 
-<div class="hero"><div class="wrap">
-<span class="badge">🇮🇳 Sabhi CSC / Online Seva — Ek Hi Website Par</span>
+<div class="hero"><div class="wrap"><span class="badge">🇮🇳 Sabhi CSC / Online Seva — Ek Hi Website Par</span>
 <h1>Sarkari form, certificate, card aur online kaam — sab ek jagah.</h1>
 <p>PAN Card, Voter ID, Ayushman Card, Ration Card, Jati–Niwas–Aay, Exam Form, Scholarship, IGNOU, Ticket, Bill Payment aur Excel kaam ke liye asaan online enquiry karein.</p>
-<div class="search"><input id="q" placeholder="Service search karein… jaise PAN, Ayushman, IGNOU"><a class="btn orange" href="#services">Search</a></div>
-<div class="stats"><div class="stat"><b>50+</b>Services</div><div class="stat"><b>1</b>Website</div><div class="stat"><b>WhatsApp</b>Order Support</div><div class="stat"><b>Safe</b>OTP Kabhi Nahi</div></div>
+<div class="search"><input id="q" placeholder="Service search karein… jaise PAN, Ayushman, IGNOU" oninput="filterCards()"><a class="btn orange" href="#services">Search</a></div>
+<div class="stats"><div class="stat"><b>26+</b>Services</div><div class="stat"><b>1</b>Website</div><div class="stat"><b>WhatsApp</b>Order Support</div><div class="stat"><b>Safe</b>OTP Kabhi Nahi</div></div>
 </div></div>
-
-<section id="services"><div class="wrap">
-<h2>Apni seva chunein</h2><p class="sub">Service par click karke documents, price aur process dekhein. Final charge kaam confirm hone ke baad bataya jayega.</p>
-<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
-</div></section>
-
-<section id="process" style="background:#fff"><div class="wrap">
-<h2>Kaam kaise hoga?</h2><p class="sub">Simple 3-step process — bina confusion ke.</p>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>Service chunein</h3><p>Website se service select karke form bharein ya WhatsApp par service ka naam bhejein.</p></div>
-<div class="step"><div class="num">2</div><h3>Documents & charge confirm</h3><p>Hum required documents, sarkari fee aur hamari seva fee pehle clearly batayenge.</p></div>
-<div class="step"><div class="num">3</div><h3>Receipt / kaam milega</h3><p>Application receipt, acknowledgement ya completed file WhatsApp/email par bheji jayegi.</p></div>
+<section id="services"><div class="wrap"><h2>Apni seva chunein</h2>
+<p class="sub">Har service ke alag page par documents, price aur process diya hai. <a href="services.html" style="color:var(--blue);font-weight:800">Sabhi services dekhein →</a></p>
+<div class="cats"><button class="chip on" onclick="setCat(this,'Sabhi')">Sabhi</button><button class="chip" onclick="setCat(this,'Documents')">Documents</button><button class="chip" onclick="setCat(this,'Health')">Health</button><button class="chip" onclick="setCat(this,'Certificates')">Certificates</button><button class="chip" onclick="setCat(this,'Yojana')">Yojana</button><button class="chip" onclick="setCat(this,'Education')">Education</button><button class="chip" onclick="setCat(this,'Travel')">Travel</button><button class="chip" onclick="setCat(this,'Banking & Bill')">Banking & Bill</button><button class="chip" onclick="setCat(this,'Business')">Business</button><button class="chip" onclick="setCat(this,'Print')">Print</button></div><div class="grid" id="grid"><div class="scard" data-cat="Documents" data-text="pan card documents naya pan card, naam/photo correction, reprint aur khoya pan dobara mangwana."><a class="card" href="pan-card.html"><div class="icon">🪪</div><h3>PAN Card</h3><p>Naya PAN card, naam/photo correction, reprint aur khoya PAN dobara mangwana.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="voter id card documents naya voter card, correction, address change aur epic card download."><a class="card" href="voter-id.html"><div class="icon">🗳️</div><h3>Voter ID Card</h3><p>Naya voter card, correction, address change aur EPIC card download.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Health" data-text="ayushman card health ayushman bharat card banana, eligibility check aur correction me sahayata."><a class="card" href="ayushman-card.html"><div class="icon">🏥</div><h3>Ayushman Card</h3><p>Ayushman Bharat card banana, eligibility check aur correction me sahayata.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Health" data-text="abha health id health abha health id banana aur existing abha se judi sahayata."><a class="card" href="abha-card.html"><div class="icon">❤️</div><h3>ABHA Health ID</h3><p>ABHA health ID banana aur existing ABHA se judi sahayata.</p>
+<div class="price">₹79 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="ration card documents naya ration card, naam jodna-ghatana, correction aur status check."><a class="card" href="ration-card.html"><div class="icon">🍚</div><h3>Ration Card</h3><p>Naya ration card, naam jodna-ghatana, correction aur status check.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Certificates" data-text="jati / niwas / aay praman patra certificates bihar rtps sahit rajya ke jati, niwas aur aay praman patra ka online aavedan."><a class="card" href="jati-niwas-aay.html"><div class="icon">📜</div><h3>Jati / Niwas / Aay Praman Patra</h3><p>Bihar RTPS sahit rajya ke jati, niwas aur aay praman patra ka online aavedan.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Certificates" data-text="ews / obc-ncl certificate certificates ews aur obc non-creamy layer praman patra ke liye aavedan sahayata."><a class="card" href="ews-obc-certificate.html"><div class="icon">📄</div><h3>EWS / OBC-NCL Certificate</h3><p>EWS aur OBC Non-Creamy Layer praman patra ke liye aavedan sahayata.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Certificates" data-text="janm praman patra certificates birth certificate aavedan, correction aur download sahayata."><a class="card" href="janm-praman-patra.html"><div class="icon">👶</div><h3>Janm Praman Patra</h3><p>Birth certificate aavedan, correction aur download sahayata.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="aadhaar seva sahayata documents aadhaar download, pvc card order, status check aur appointment ki jankari."><a class="card" href="aadhaar-seva.html"><div class="icon">🔐</div><h3>Aadhaar Seva Sahayata</h3><p>Aadhaar download, PVC card order, status check aur appointment ki jankari.</p>
+<div class="price">₹79 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="driving licence documents learner licence, dl renewal, duplicate dl aur correction aavedan."><a class="card" href="driving-licence.html"><div class="icon">🚗</div><h3>Driving Licence</h3><p>Learner licence, DL renewal, duplicate DL aur correction aavedan.</p>
+<div class="price">₹249 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="passport seva documents passport online form bharna aur appointment booking sahayata."><a class="card" href="passport-seva.html"><div class="icon">✈️</div><h3>Passport Seva</h3><p>Passport online form bharna aur appointment booking sahayata.</p>
+<div class="price">₹349 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Yojana" data-text="pm-kisan / kisan seva yojana pm-kisan registration, ekyc jankari, status aur correction sahayata."><a class="card" href="pm-kisan.html"><div class="icon">🌾</div><h3>PM-Kisan / Kisan Seva</h3><p>PM-Kisan registration, eKYC jankari, status aur correction sahayata.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Yojana" data-text="e-shram card yojana e-shram registration, update aur card download."><a class="card" href="e-shram-card.html"><div class="icon">👷</div><h3>E-Shram Card</h3><p>E-Shram registration, update aur card download.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Yojana" data-text="pension yojana yojana vridha, vidhwa aur divyang pension yojana aavedan aur status check."><a class="card" href="pension-yojana.html"><div class="icon">🧓</div><h3>Pension Yojana</h3><p>Vridha, vidhwa aur divyang pension yojana aavedan aur status check.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Yojana" data-text="sarkari yojana jankari yojana aapke liye kaun si yojana hai — eligibility check aur aavedan sahayata."><a class="card" href="sarkari-yojana.html"><div class="icon">🏛️</div><h3>Sarkari Yojana Jankari</h3><p>Aapke liye kaun si yojana hai — eligibility check aur aavedan sahayata.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Education" data-text="scholarship form education rajya aur kendra sarkar scholarship form, correction aur status."><a class="card" href="scholarship-form.html"><div class="icon">🎓</div><h3>Scholarship Form</h3><p>Rajya aur kendra sarkar scholarship form, correction aur status.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Education" data-text="exam / admission form education ssc, railway, police, board aur college admission form bharna."><a class="card" href="exam-admission-form.html"><div class="icon">📝</div><h3>Exam / Admission Form</h3><p>SSC, Railway, Police, Board aur College admission form bharna.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Education" data-text="ignou support education ignou admission, re-registration, assignment, exam form aur grade card sahayata."><a class="card" href="ignou-support.html"><div class="icon">📚</div><h3>IGNOU Support</h3><p>IGNOU admission, re-registration, assignment, exam form aur grade card sahayata.</p>
+<div class="price">₹199 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Education" data-text="result / admit card education admit card, result aur marksheet download karke print dena."><a class="card" href="result-admit-card.html"><div class="icon">🏆</div><h3>Result / Admit Card</h3><p>Admit card, result aur marksheet download karke print dena.</p>
+<div class="price">₹49 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Travel" data-text="train / bus / flight ticket travel ticket booking jankari aur pnr status check sahayata."><a class="card" href="train-ticket.html"><div class="icon">🚆</div><h3>Train / Bus / Flight Ticket</h3><p>Ticket booking jankari aur PNR status check sahayata.</p>
+<div class="price">Service charge alag</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Banking & Bill" data-text="bijli / mobile / dth bill banking & bill bijli bill, mobile recharge, dth aur broadband bill payment."><a class="card" href="bill-payment.html"><div class="icon">💡</div><h3>Bijli / Mobile / DTH Bill</h3><p>Bijli bill, mobile recharge, DTH aur broadband bill payment.</p>
+<div class="price">₹20 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Banking & Bill" data-text="banking seva jankari banking & bill bank account, balance aur mini statement seva ki jankari (authorized kendra par)."><a class="card" href="banking-seva.html"><div class="icon">🏦</div><h3>Banking Seva Jankari</h3><p>Bank account, balance aur mini statement seva ki jankari (authorized kendra par).</p>
+<div class="price">Kendra par</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Business" data-text="resume / cv banana business professional resume, biodata aur cover letter taiyaar karna."><a class="card" href="resume-cv.html"><div class="icon">💼</div><h3>Resume / CV Banana</h3><p>Professional resume, biodata aur cover letter taiyaar karna.</p>
+<div class="price">₹149 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Business" data-text="excel / data entry business excel sheet banana, data entry, pdf to excel aur mis report."><a class="card" href="excel-data-entry.html"><div class="icon">📊</div><h3>Excel / Data Entry</h3><p>Excel sheet banana, data entry, PDF to Excel aur MIS report.</p>
+<div class="price">₹199 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Print" data-text="photo / print / scan print passport photo, document print, scan aur lamination (kendra par)."><a class="card" href="photo-print.html"><div class="icon">🖨️</div><h3>Photo / Print / Scan</h3><p>Passport photo, document print, scan aur lamination (kendra par).</p>
+<div class="price">₹30 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div><div class="scard" data-cat="Documents" data-text="online form correction documents galat bhare online form me correction aur dobara submit sahayata."><a class="card" href="form-correction.html"><div class="icon">✏️</div><h3>Online Form Correction</h3><p>Galat bhare online form me correction aur dobara submit sahayata.</p>
+<div class="price">₹99 se</div><p style="color:var(--blue);font-weight:800">Detail dekhein →</p></a></div></div><p id="none" style="display:none">Koi service nahi mili. WhatsApp par puchein.</p></div></section>
+<section style="background:#fff"><div class="wrap"><h2>Kaam kaise hoga?</h2><p class="sub">Simple 3-step process — bina confusion ke.</p><div class="steps">
+<div class="step"><div class="num">1</div><h3>Service chunein</h3><p>Website se service select karke uske page se form bharein ya WhatsApp karein.</p></div>
+<div class="step"><div class="num">2</div><h3>Documents & charge confirm</h3><p>Required documents, sarkari fee aur seva fee pehle clearly batayi jayegi.</p></div>
+<div class="step"><div class="num">3</div><h3>Receipt / kaam milega</h3><p>Application receipt ya completed file WhatsApp/email par bheji jayegi.</p></div>
 </div></div></section>
-
-<section id="order"><div class="wrap">
-<h2>Online order / enquiry</h2><p class="sub">Form bharkar WhatsApp par bhejein. Pehle message me Aadhaar, PAN copy, bank detail, password ya OTP na bhejein.</p>
-<form class="formbox" id="orderForm">
-<label>Aapka naam<input id="name" required placeholder="Poora naam"></label>
-<label>Mobile number<input id="mobile" required inputmode="tel" placeholder="10 digit mobile"></label>
-<label>Service<select id="service"></select></label>
-<label>State / Jila<input id="place" placeholder="Jaise Bihar, Patna"></label>
-<label class="full">Kaam ki detail<textarea id="detail" rows="4" placeholder="Jaise: Naya PAN card banana hai / Ayushman card me naam correction hai"></textarea></label>
-<div class="full warn">⚠️ <b>Suraksha:</b> OTP, password, ATM PIN ya bank login kabhi share na karein. Documents sirf tab bhejein jab hum confirm karein ki kis document ki zarurat hai.</div>
-<button class="btn full" type="submit" style="font-size:17px;padding:15px">WhatsApp par enquiry bhejein →</button>
-</form></div></section>
-
-<section id="faq" style="background:#fff"><div class="wrap">
-<h2>Aksar puche jaane wale sawal</h2>
-<details><summary>Kya ye sarkari website hai?</summary><p>Nahi. Ye ek private CSC / digital seva kendra ki website hai. Approval aur final decision sambandhit sarkari vibhag ka hota hai.</p></details>
-<details><summary>Price pehle kaise pata chalega?</summary><p>Har service ki starting price website par di hai. Sarkari fee aur seva fee alag-alag confirm karke hi kaam shuru hoga.</p></details>
-<details><summary>Documents kaise bhejun?</summary><p>Pehle enquiry bhejein. Hum batayenge kaun se documents chahiye, phir aap WhatsApp par clear photo/PDF bhej sakte hain.</p></details>
-<details><summary>Kya ghar baithe kaam ho jayega?</summary><p>Zyada tar online form aur application ghar baithe ho jate hain. Kuch sevaon me biometric ya kendra par aana zaruri ho sakta hai.</p></details>
-</div></section>
-
-<footer><div class="wrap"><b style="color:#fff;font-size:20px">TaskNest Digital Service</b><br>
-Sabhi online seva ek jagah • <span id="footContact"></span><br>
-<small>Disclaimer: Ye private assistance service hai, sarkari website nahi. Eligibility, approval, fee aur samay sambandhit authority ke niyamon par nirbhar hai.</small></div></footer>
-
-<a class="btn float" id="floatWa" target="_blank">💬 WhatsApp Karein</a>
-<dialog id="dlg"><button onclick="dlg.close()" style="float:right;border:0;background:none;font-size:22px;cursor:pointer">✕</button><div id="dlgBody"></div></dialog>
-
+<section><div class="wrap"><h2>Cyber cafe chalate hain?</h2>
+<p class="sub">Apne customers ka Bihar certificate, PAN, Voter ID, IGNOU aur Excel ka back-end kaam humein dein. Customer aapka, kaam hamara.</p>
+<a class="btn blue" href="partner.html">Partner banein →</a></div></section>
+<section id="order" style="background:#fff"><div class="wrap"><h2>Online order / enquiry</h2>
+<p class="sub">Form bharkar WhatsApp par bhejein.</p><form class="formbox" onsubmit="return sendOrder(event)">
+<label>Aapka naam<input id="oname" required placeholder="Poora naam"></label>
+<label>Mobile number<input id="omobile" required inputmode="tel" placeholder="10 digit mobile"></label>
+<label>Service<select id="oservice"><option >PAN Card</option><option >Voter ID Card</option><option >Ayushman Card</option><option >ABHA Health ID</option><option >Ration Card</option><option >Jati / Niwas / Aay Praman Patra</option><option >EWS / OBC-NCL Certificate</option><option >Janm Praman Patra</option><option >Aadhaar Seva Sahayata</option><option >Driving Licence</option><option >Passport Seva</option><option >PM-Kisan / Kisan Seva</option><option >E-Shram Card</option><option >Pension Yojana</option><option >Sarkari Yojana Jankari</option><option >Scholarship Form</option><option >Exam / Admission Form</option><option >IGNOU Support</option><option >Result / Admit Card</option><option >Train / Bus / Flight Ticket</option><option >Bijli / Mobile / DTH Bill</option><option >Banking Seva Jankari</option><option >Resume / CV Banana</option><option >Excel / Data Entry</option><option >Photo / Print / Scan</option><option >Online Form Correction</option><option>Doosri Seva</option></select></label>
+<label>State / Jila<input id="oplace" placeholder="Jaise Bihar, Patna"></label>
+<label class="full">Kaam ki detail<textarea id="odetail" rows="4" placeholder="Apna kaam short me likhein"></textarea></label>
+<div class="full warn">⚠️ <b>Suraksha:</b> Pehle message me Aadhaar/PAN copy, bank detail, password ya OTP na bhejein. Documents tabhi bhejein jab hum confirm karein.</div>
+<button class="btn full" type="submit" style="font-size:17px;padding:15px">WhatsApp par enquiry bhejein →</button></form>
 <script>
-/* ===== YAHAN APNI DETAIL BADLEIN ===== */
-const CONFIG={shopName:"TaskNest Digital Service",whatsapp:"919776986830",city:"Bihar (Online Seva — Poore Bharat me)",email:"support@tasknest.me"};
-/* ==================================== */
-
-const SERVICES=[
-["PAN Card","Documents","🪪","Naya PAN, correction, reprint aur khoya PAN dobara.","₹149 se","Aadhaar, photo, signature"],
-["Voter ID Card","Documents","🗳️","Naya voter card, correction, address change, EPIC download.","₹99 se","Aadhaar, photo, address proof"],
-["Ayushman Card","Health","🏥","Ayushman Bharat card banana, eligibility check, correction.","₹99 se","Aadhaar, ration card / parivar ID"],
-["Ration Card","Documents","🍚","Naya ration card, naam jodna-ghatana, correction, status.","₹149 se","Aadhaar, parivar ke documents"],
-["Jati / Niwas / Aay Praman Patra","Certificates","📜","Bihar RTPS sahit rajya ke praman patra online aavedan.","₹99 se","Aadhaar, photo, purana praman (yadi ho)"],
-["Janm Praman Patra","Certificates","👶","Birth certificate aavedan, correction aur download sahayata.","₹149 se","Hospital record / Aadhaar"],
-["Aadhaar Seva Sahayata","Documents","🔐","Aadhaar download, PVC card order, status aur appointment guide.","₹79 se","Aadhaar number (OTP kabhi nahi)"],
-["Driving Licence","Documents","🚗","Learner licence, DL renewal, duplicate aur correction aavedan.","₹249 se","Aadhaar, photo, purana DL"],
-["Passport Seva","Documents","✈️","Passport online form aur appointment sahayata.","₹349 se","Aadhaar, janm praman, address proof"],
-["PM Kisan / Kisan Seva","Yojana","🌾","PM-Kisan registration, eKYC guide, status aur correction.","₹99 se","Aadhaar, bank passbook, jameen kagaj"],
-["E-Shram Card","Yojana","👷","E-Shram registration aur card download.","₹99 se","Aadhaar, bank detail"],
-["Vridha / Vidhwa / Divyang Pension","Yojana","🧓","Pension yojana aavedan aur status check.","₹149 se","Aadhaar, bank passbook, photo"],
-["Scholarship Form","Education","🎓","Rajya aur kendra scholarship form, correction, status.","₹149 se","Marksheet, Aadhaar, bank, aay praman"],
-["Exam / Admission Form","Education","📝","SSC, Railway, Police, Board, College admission form.","₹149 se","Photo, signature, marksheet"],
-["IGNOU Support","Education","📚","IGNOU admission, re-registration, assignment, exam form, grade card.","₹199 se","Enrollment number, documents"],
-["Result / Admit Card","Education","🏆","Admit card, result, marksheet download aur print.","₹49 se","Roll number / registration detail"],
-["Train / Bus / Flight Ticket","Travel","🚆","Ticket booking sahayata aur PNR status.","Service charge alag","Yatri detail, yatra date"],
-["Bijli / Mobile / DTH Bill","Banking & Bill","💡","Bijli bill, recharge, DTH, broadband aur bill payment.","₹20 se","Consumer / mobile number"],
-["Banking Seva Jankari","Banking & Bill","🏦","Account kholne, balance, mini statement seva ki jankari (kendra par).","Kendra par","Aadhaar, PAN"],
-["Resume / CV Banana","Business","💼","Professional resume, biodata aur cover letter.","₹149 se","Padhai aur kaam ki jankari"],
-["Excel / Data Entry","Business","📊","Excel sheet, data entry, PDF to Excel, MIS report.","₹199 se","File / data"],
-["Photo / Form Print","Print","🖨️","Passport photo, document print, scan, lamination (kendra par).","₹30 se","Photo / file"],
-["Online Form Correction","Documents","✏️","Galat bhare form me correction aur dobara submit sahayata.","₹99 se","Application number, documents"],
-["Sarkari Yojana Jankari","Yojana","🏛️","Aapke liye kaun si yojana hai — eligibility check aur aavedan.","₹99 se","Aadhaar, parivar jankari"]
-];
-const cats=["Sabhi",...new Set(SERVICES.map(s=>s[1]))];let active="Sabhi";
-const $=id=>document.getElementById(id);
-function wa(text){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text)}
-$("topWa").href=wa("Namaste, mujhe CSC seva ki jankari chahiye.");$("floatWa").href=$("topWa").href;
-$("footContact").textContent=CONFIG.city+" • "+CONFIG.email;
-$("cats").innerHTML=cats.map(c=>`<button class="chip ${c==active?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("");
-$("service").innerHTML=SERVICES.map(s=>`<option>${s[0]}</option>`).join("")+"<option>Doosri Seva</option>";
-function setCat(c){active=c;$("cats").innerHTML=cats.map(x=>`<button class="chip ${x==active?'on':''}" onclick="setCat('${x}')">${x}</button>`).join("");render()}
-function render(){const q=$("q").value.toLowerCase();const list=SERVICES.filter(s=>(active=="Sabhi"||s[1]==active)&&(s[0]+s[1]+s[3]).toLowerCase().includes(q));
-$("grid").innerHTML=list.length?list.map(s=>`<article class="card"><div class="icon">${s[2]}</div><h3>${s[0]}</h3><p>${s[3]}</p><div class="price">${s[4]}</div><button class="btn blue" onclick="showService('${s[0].replace(/'/g,"")}')">Detail Dekhein →</button></article>`).join(""):"<p>Koi service nahi mili. WhatsApp par puchein.</p>"}
-function showService(name){const s=SERVICES.find(x=>x[0]==name);$("dlgBody").innerHTML=`<div class="icon">${s[2]}</div><h2 style="font-size:26px">${s[0]}</h2><p>${s[3]}</p><p><b>Price:</b> <span class="price">${s[4]}</span> (sarkari fee alag ho sakti hai)</p><p><b>Documents:</b> ${s[5]}</p><p>⚠️ OTP / password kabhi share na karein.</p><a class="btn" target="_blank" href="${wa('Namaste, mujhe '+s[0]+' ki seva chahiye. Kripya documents aur total charge batayein.')}">WhatsApp par order karein</a> <button class="btn blue" onclick="pick('${s[0].replace(/'/g,"")}')">Form bharein</button>`;$("dlg").showModal()}
-function pick(name){$("service").value=name;$("dlg").close();document.getElementById("order").scrollIntoView({behavior:"smooth"})}
-$("q").addEventListener("input",render);render();
-$("orderForm").addEventListener("submit",e=>{e.preventDefault();const msg=`Namaste ${CONFIG.shopName},\nNaam: ${$("name").value}\nMobile: ${$("mobile").value}\nService: ${$("service").value}\nState/Jila: ${$("place").value}\nDetail: ${$("detail").value}\nKripya documents aur total charge batayein.`;window.open(wa(msg),"_blank")});
+function sendOrder(e){e.preventDefault();
+var msg="Namaste TaskNest Digital Service,\nNaam: "+oname.value+"\nMobile: "+omobile.value+"\nService: "+oservice.value+"\nState/Jila: "+oplace.value+"\nDetail: "+odetail.value+"\nKripya documents aur total charge batayein.";
+window.open("https://wa.me/919776986830?text="+encodeURIComponent(msg),"_blank");return false;}
+</script></div></section>
+<section><div class="wrap"><h2>Aksar puche jaane wale sawal</h2>
+<details><summary>Kya ye sarkari website hai?</summary><p>Nahi. Ye private digital seva hai. Approval sambandhit sarkari vibhag ka hota hai.</p></details>
+<details><summary>Price pehle kaise pata chalega?</summary><p>Har service ke page par starting price di hai. Sarkari fee aur seva fee alag-alag confirm karke hi kaam shuru hoga.</p></details>
+<details><summary>Kya ghar baithe kaam ho jayega?</summary><p>Zyada tar online form ghar baithe ho jate hain. Kuch sevaon me biometric ya kendra par aana zaruri ho sakta hai.</p></details>
+</div></section>
+<script>
+var activeCat='Sabhi';
+function setCat(el,c){activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');filterCards();}
+function filterCards(){var q=document.getElementById('q').value.toLowerCase();var n=0;
+document.querySelectorAll('.scard').forEach(function(d){var ok=(activeCat=='Sabhi'||d.dataset.cat==activeCat)&&d.dataset.text.includes(q);d.style.display=ok?'':'none';if(ok)n++;});
+document.getElementById('none').style.display=n?'none':'block';}
 </script>
-</body>
-</html>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Sabhi CSC / online seva ek jagah.<br>
+WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Seva</b><br><a href="pan-card.html">PAN Card</a><br><a href="voter-id.html">Voter ID Card</a><br><a href="ayushman-card.html">Ayushman Card</a><br><a href="abha-card.html">ABHA Health ID</a><br><a href="ration-card.html">Ration Card</a><br><a href="jati-niwas-aay.html">Jati / Niwas / Aay Praman Patra</a><br><a href="ews-obc-certificate.html">EWS / OBC-NCL Certificate</a><br></div>
+<div><b style="color:#fff">Category</b><br><a href="category-documents.html">Documents</a><br><a href="category-health.html">Health</a><br><a href="category-certificates.html">Certificates</a><br><a href="category-yojana.html">Yojana</a><br><a href="category-education.html">Education</a><br><a href="category-travel.html">Travel</a><br><a href="category-banking-bill.html">Banking & Bill</a><br><a href="category-business.html">Business</a><br><a href="category-print.html">Print</a><br></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br>
+<a href="partner.html">Cyber Cafe Partner</a><br><a href="guides.html">Guides</a><br>
+<a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Disclaimer: TaskNest Digital Service ek private assistance service hai, sarkari website ya kisi sarkari vibhag / IGNOU / CSC se sambandhit nahi hai.
+Eligibility, approval, sarkari fee aur samay sambandhit authority ke niyamon par nirbhar hai. OTP / password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20seva%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>
