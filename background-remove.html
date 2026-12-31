@@ -89,8 +89,7 @@ a{text-decoration:none;color:inherit}
 <a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
 <p style="color:var(--mut)">Pehli baar AI model download hoga, isliye 1-2 minute lag sakte hain — progress % dikhta rahega. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
 </div>
-<script type="module">
-import removeBackground from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
+<script>
 var img=null,personCanvas=null,origFile=null;
 var file=document.getElementById('file'),out=document.getElementById('out'),
 runBtn=document.getElementById('runBtn'),dl=document.getElementById('dl');
@@ -98,34 +97,63 @@ function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.do
 file.onchange=function(){if(!file.files[0])return;origFile=file.files[0];
 var i=new Image();i.onload=function(){img=i;personCanvas=null;
 var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;
-cv.getContext('2d').drawImage(i,0,0);};i.src=URL.createObjectURL(origFile);};
-window.runAI=async function(){if(!origFile){alert('Pehle photo chunein');return;}
-out.style.display='block';out.textContent='✨ AI model load ho raha hai… pehli baar 1-2 minute lag sakte hain, page band na karein.';
-runBtn.disabled=true;
-try{
+cv.getContext('2d').drawImage(i,0,0);
+out.style.display='block';out.textContent='Photo taiyaar hai. Ab "AI se Background Hatayein" button dabayein.';};
+i.src=URL.createObjectURL(origFile);};
+function showResult(){out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
+dl.style.display='inline-block';redraw();}
+async function runImgly(){
+var mod=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+var removeBackground=mod.default||mod.removeBackground;
 var blob=await removeBackground(origFile,{
 model:document.getElementById('model').value,
 output:{format:'image/png',quality:1},
 progress:function(key,current,total){
-if(total>0)out.textContent='✨ AI taiyaar ho raha hai… '+Math.round(current/total*100)+'% (pehli baar hi itna samay lagta hai)';}});
+if(total>0)out.textContent='✨ AI model load ho raha hai… '+Math.round(current/total*100)+'% — pehli baar hi samay lagta hai, page band na karein.';}});
 var url=URL.createObjectURL(blob);
-await new Promise(function(res){var i=new Image();i.onload=function(){
-var c=document.createElement('canvas');c.width=i.width;c.height=i.height;
-c.getContext('2d').drawImage(i,0,0);personCanvas=c;res();};i.src=url;});
-out.textContent='✅ Background hat gaya — kinare saaf ke saath! Rang chunein aur download karein.';
-dl.style.display='inline-block';window.redraw();
-}catch(e){console.error(e);
-out.textContent='AI load nahi ho paya. Internet check karke dobara try karein, ya Quality me Fast chunein.';}
-runBtn.disabled=false;};
-window.redraw=function(){if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
+await new Promise(function(res,rej){var i=new Image();
+i.onload=function(){var c=document.createElement('canvas');c.width=i.width;c.height=i.height;
+c.getContext('2d').drawImage(i,0,0);personCanvas=c;res();};
+i.onerror=rej;i.src=url;});}
+function loadScript(src){return new Promise(function(res,rej){
+var sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;
+document.head.appendChild(sc);});}
+async function runFallback(){
+out.textContent='✨ Doosra AI model chala rahe hain…';
+await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js");
+var seg=new SelfieSegmentation({locateFile:function(f){
+return 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f;}});
+seg.setOptions({modelSelection:1});
+await new Promise(function(resolve,reject){
+seg.onResults(function(res){
+// mask ko naram kinare ke saath lagayein taaki kate-phate kinare na aayein
+var mc=document.createElement('canvas');mc.width=img.width;mc.height=img.height;
+var mx=mc.getContext('2d');mx.filter='blur(3px)';
+mx.drawImage(res.segmentationMask,0,0,mc.width,mc.height);mx.filter='none';
+var c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+var x=c.getContext('2d');x.drawImage(mc,0,0);
+x.globalCompositeOperation='source-in';x.drawImage(img,0,0);
+personCanvas=c;resolve();});
+seg.send({image:img}).catch(reject);});}
+async function runAI(){if(!origFile){alert('Pehle photo chunein');return;}
+out.style.display='block';
+out.textContent='✨ AI shuru ho raha hai… pehli baar model download hoga, 1-2 minute lag sakte hain.';
+runBtn.disabled=true;
+try{await runImgly();showResult();}
+catch(e){console.error(e);
+try{await runFallback();showResult();}
+catch(e2){console.error(e2);
+out.textContent='❌ AI load nahi ho paya. Internet check karke page refresh karke dobara try karein.';}}
+runBtn.disabled=false;}
+function redraw(){if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
 cv.width=personCanvas.width;cv.height=personCanvas.height;
 var bg=document.getElementById('bg').value;
 if(bg!='transparent'){x.fillStyle=bg;x.fillRect(0,0,cv.width,cv.height);}
 x.filter='brightness('+document.getElementById('br').value+'%) contrast('+document.getElementById('ct').value+'%)';
-x.drawImage(personCanvas,0,0);x.filter='none';};
-window.dlFile=function(){var png=document.getElementById('bg').value=='transparent';
+x.drawImage(personCanvas,0,0);x.filter='none';}
+function dlFile(){var png=document.getElementById('bg').value=='transparent';
 downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.97),
-png?'photo-transparent.png':'photo-background.jpg');};
+png?'photo-transparent.png':'photo-background.jpg');}
 </script>
 </main></div>
 <div class="appfoot"><b>TaskNest Digital Service</b> · WhatsApp: +91 9776986830 · Email: support@tasknest.me ·
