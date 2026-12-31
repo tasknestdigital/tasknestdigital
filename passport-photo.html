@@ -58,6 +58,31 @@ a{text-decoration:none;color:inherit}
 .sidebar h4{display:none}.side-link{white-space:nowrap;padding:7px 12px 7px 7px;border:1px solid var(--line)}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
 .row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 5px 16px #078a4b33}50%{box-shadow:0 5px 26px #078a4b66}}
+.main h1,.main .lead,.main .badge{animation:fadeUp .45s ease both}
+.main .lead{animation-delay:.06s}.main .badge{animation-delay:.12s}
+.toolbox,.info{animation:fadeUp .5s ease .15s both}
+.sidebar{animation:slideIn .4s ease both}
+.side-link{transition:all .18s ease}.side-link:hover{transform:translateX(4px)}
+.card{animation:popIn .45s ease both}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}
+.grid .card:nth-child(6){animation-delay:.25s}.grid .card:nth-child(n+7){animation-delay:.3s}
+.btn{transition:all .18s ease;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn:not(:disabled){animation:pulseGlow 2.6s ease infinite}
+.toolbox input,.toolbox select,.toolbox textarea{transition:border-color .18s ease,box-shadow .18s ease}
+.toolbox input[type=file]:hover{border-color:#1273d6;background:#eaf4ff}
+.out{animation:popIn .35s ease both}
+.preview{animation:popIn .4s ease both}
+.chip{transition:all .18s ease}.chip:hover{transform:translateY(-2px)}
+.topbar nav a{transition:background .18s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.topbar,.sidebar,.appfoot,.noprint{display:none!important}.shell{display:block}.main{padding:0}}
 </style></head><body>
 <div class="topbar"><a class="logo" href="index.html">Task<span>Nest</span></a>
@@ -95,10 +120,14 @@ var sc=document.createElement('script');
 sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
 sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
 function loadImg(file,cb){
-function show(blob){var img=new Image();
+function show(blob){
+if(window.createImageBitmap){createImageBitmap(blob,{imageOrientation:'from-image'})
+.then(function(bmp){cb(bmp);}).catch(function(){fallback();});}
+else fallback();
+function fallback(){var img=new Image();
 img.onload=function(){cb(img)};
 img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
-img.src=URL.createObjectURL(blob);}
+img.src=URL.createObjectURL(blob);}}
 if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
 alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
 else show(file);}
