@@ -42,20 +42,99 @@ def footer():
 </div></footer>
 <a class="btn float" target="_blank" href="{WA}">💬 WhatsApp Karein</a>"""
 
+APP_CSS = """
+:root{--ink:#0f1e33;--blue:#0b4f9c;--orange:#ff7a1a;--green:#078a4b;--mut:#5b6b82;--line:#dbe4f0;--bg:#eef3f9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0a2547;color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px;box-shadow:0 2px 14px #0a254733}
+.topbar .logo{font-size:23px;font-weight:900;letter-spacing:-.5px}.topbar .logo span{color:var(--orange)}
+.topbar .tag{font-size:12.5px;color:#b9d2f2;border-left:1px solid #ffffff33;padding-left:16px}
+.topbar nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topbar nav a{color:#dceaff;font-size:14px;font-weight:600;padding:8px 12px;border-radius:9px}
+.topbar nav a:hover{background:#ffffff1c;color:#fff}
+.topbar .wa{background:#22c55e!important;color:#fff!important}
+.shell{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100vh - 57px)}
+.sidebar{width:272px;flex:0 0 272px;background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto}
+.sidebar h4{margin:16px 8px 7px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sidebar h4:first-child{margin-top:2px}
+.side-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:#24344d}
+.side-link:hover{background:#eef4fc}
+.side-link.on{background:linear-gradient(90deg,#0b4f9c,#1273d6);color:#fff;box-shadow:0 4px 14px #0b4f9c40}
+.side-link .ic{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;background:#eef4fc;border-radius:8px;font-size:16px}
+.side-link.on .ic{background:#ffffff2b}
+.main{flex:1;min-width:0;padding:26px 30px 60px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:8px}.crumb a{color:var(--blue);font-weight:600}
+.main h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 14px;max-width:820px;line-height:1.55}
+.badge{display:inline-block;background:#e7f7ee;color:#056b39;border:1px solid #b9e8cc;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:20px}
+.toolbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 34px #0b4f9c12}
+.toolbox label{display:block;font-weight:700;font-size:14px;margin:0 0 14px;color:#24344d}
+.toolbox input,.toolbox select,.toolbox textarea{width:100%;margin-top:6px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;background:#fbfdff}
+.toolbox input[type=file]{padding:14px;border-style:dashed;background:#f4f9ff;cursor:pointer}
+.toolbox input[type=range]{padding:0;border:none;background:none;accent-color:var(--blue)}
+.toolbox input:focus,.toolbox select:focus,.toolbox textarea:focus{outline:2px solid #1273d655;border-color:#1273d6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin:4px 6px 4px 0;box-shadow:0 5px 16px #078a4b33}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.blue{background:var(--blue);box-shadow:0 5px 16px #0b4f9c33}
+.btn.orange{background:var(--orange);box-shadow:0 5px 16px #ff7a1a33}
+.out{background:#eaf4ff;border:1px solid #bcd8fb;color:#0a3f7c;padding:13px 16px;border-radius:12px;font-weight:600;margin:14px 0;line-height:1.5}
+.warn{background:#fff7e8;border:1px solid #ffd9a3;color:#7a4a00;padding:14px 16px;border-radius:12px;line-height:1.55}
+.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 34px #0b4f9c12}
+.info table{width:100%;border-collapse:collapse}.info td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.preview{max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px #0b4f9c0d;transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0b4f9c1f;border-color:#bcd8fb}
+.card .icon{width:48px;height:48px;display:grid;place-items:center;font-size:24px;background:#eef4fc;border-radius:13px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16.5px}.card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.search input{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;background:#fff}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:#24344d}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.appfoot{border-top:1px solid var(--line);background:#fff;padding:20px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+.appfoot a{color:var(--blue);font-weight:600}
+@media(max-width:900px){.shell{flex-direction:column}
+.sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px}
+.sidebar h4{display:none}.side-link{white-space:nowrap;padding:7px 12px 7px 7px;border:1px solid var(--line)}
+.main{padding:20px 16px 50px}.main h1{font-size:24px}
+.row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}
+@media print{.topbar,.sidebar,.appfoot,.noprint{display:none!important}.shell{display:block}.main{padding:0}}
+"""
+
+def sidebar(active_title):
+    cats = []
+    for t in TOOLS:
+        if t[4] not in cats: cats.append(t[4])
+    html = ""
+    for c in cats:
+        html += f"<h4>{c}</h4>"
+        for t in TOOLS:
+            if t[4] != c: continue
+            on = " on" if active_title.startswith(t[1]) else ""
+            html += f'<a class="side-link{on}" href="{t[0]}.html"><span class="ic">{t[2]}</span>{t[1]}</a>'
+    return html
+
 def page(title, desc, body, scripts=""):
     return f"""<!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — Free Online Tool | TaskNest</title><meta name="description" content="{desc}">
-<link rel="stylesheet" href="style.css">{scripts}</head><body>
-{header()}
-<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
-<h1>{title}</h1><p>{desc}</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
-<section><div class="wrap">{body}
-<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
-{''.join(f'<a class="card" href="{t[0]}.html"><div class="icon">{t[2]}</div><h3>{t[1]}</h3><p>{t[3]}</p></a>' for t in TOOLS if t[1]!=title[:len(t[1])])[:0]}
-{''.join(f'<a class="card" href="{t[0]}.html"><div class="icon">{t[2]}</div><h3>{t[1]}</h3><p>{t[3]}</p></a>' for t in TOOLS[:6])}
-</div></div></section>
-{footer()}
+<style>{APP_CSS}</style>{scripts}</head><body>
+<div class="topbar"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<span class="tag">Cyber Cafe Tools — sabhi kaam ek jagah</span>
+<nav><a href="tools.html">🛠️ Sabhi Tools</a><a href="services.html">Services</a><a href="partner.html">Partner</a><a href="contact.html">Contact</a>
+<a class="wa" target="_blank" href="{WA}">WhatsApp</a></nav></div>
+<div class="shell">
+<aside class="sidebar">{sidebar(title)}</aside>
+<main class="main">
+<div class="crumb"><a href="index.html">Home</a> › <a href="tools.html">Cyber Cafe Tools</a></div>
+<h1>{title}</h1><p class="lead">{desc}</p>
+<span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
+{body}
+</main></div>
+<div class="appfoot"><b>TaskNest Digital Service</b> · WhatsApp: +91 9776986830 · Email: support@tasknest.me ·
+<a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a><br>
+TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</div>
 </body></html>"""
 
 DL = """

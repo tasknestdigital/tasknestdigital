@@ -17,8 +17,8 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
 <option value="transparent">Transparent (PNG)</option></select></label></div>
 <div><label>Quality<select id="model">
-<option value="isnet_fp16" selected>Best Quality (recommended)</option>
-<option value="isnet_quint8">Fast (halka model)</option>
+<option value="isnet_quint8" selected>Best Quality + Fast (recommended)</option>
+<option value="isnet_fp16">Aur Best Quality (thoda slow)</option>
 <option value="isnet">Sabse Best (bada model, slow)</option></select></label></div>
 <div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
 <label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label>
@@ -27,7 +27,7 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <p><canvas id="cv" class="preview"></canvas></p>
 <button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
 <a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
-<p style="color:var(--mut)">Pehli baar AI model download hoga (kuch MB), isliye 1-2 minute lag sakte hain. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
+<p style="color:var(--mut)">Pehli baar AI model download hoga, isliye 1-2 minute lag sakte hain — progress % dikhta rahega. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
 </div>
 <script type="module">
 import removeBackground from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
