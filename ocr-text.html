@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCR — Photo se Text Nikalein aur Badlein — Free Online Tool | TaskNest</title><meta name="description" content="Screenshot, document ya photo ka text apne aap pehchankar likhne layak banayein — Hindi aur English dono. Text badalkar copy ya download karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>OCR — Photo se Text Nikalein aur Badlein</h1><p>Screenshot, document ya photo ka text apne aap pehchankar likhne layak banayein — Hindi aur English dono. Text badalkar copy ya download karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*"></label>
+<label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
+<option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label>
+<p><img id="prev" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></p>
+<p><button class="btn" id="runBtn" onclick="runOCR()">🔍 Text Pehchanein (OCR)</button></p>
+<div class="out" id="out" style="display:none"></div>
+<label>Nikla hua text (badal sakte hain)<textarea id="text" rows="12" placeholder="OCR ke baad text yahan aayega…"></textarea></label>
+<p><button class="btn blue" onclick="copyText()">Text Copy Karein</button>
+<button class="btn orange" onclick="dlText()">Text File Download</button></p>
+<p style="color:var(--mut)">Pehli baar Hindi/English model load hone me samay lagega. Photo server par upload nahi hoti.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+file.onchange=function(){if(file.files[0])prev.src=URL.createObjectURL(file.files[0]);};
+async function runOCR(){if(!file.files[0]){alert('Pehle photo chunein');return;}
+out.style.display='block';out.textContent='🔍 Text pehchana ja raha hai…';runBtn.disabled=true;
+try{var res=await Tesseract.recognize(file.files[0],lang.value,{
+logger:function(m){if(m.status=='recognizing text')out.textContent='🔍 Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
+text.value=res.data.text.trim();
+out.textContent='✅ Text nikal gaya. Galti ho to upar box me theek karke copy/download karein.';
+}catch(e){out.textContent='OCR nahi ho paya. Internet check karke dobara try karein.';}
+runBtn.disabled=false;}
+function copyText(){navigator.clipboard.writeText(text.value);out.style.display='block';out.textContent='✅ Text copy ho gaya.';}
+function dlText(){downloadURL(URL.createObjectURL(new Blob([text.value],{type:'text/plain'})),'tasknest-text.txt');}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="background-remove.html"><div class="icon">✨</div><h3>AI Background Remove</h3><p>Photo ka background apne aap hatakar safed/neela karein — passport photo ke liye.</p></a><a class="card" href="auto-id-crop.html"><div class="icon">✂️</div><h3>Auto ID Card Crop</h3><p>Aadhaar/PAN card ki photo apne aap crop aur saaf kare, PVC print ke liye.</p></a><a class="card" href="ocr-text.html"><div class="icon">🔍</div><h3>OCR — Photo se Text</h3><p>Screenshot/document ka Hindi-English text pehchankar badalne layak banayein.</p></a><a class="card" href="bill-maker.html"><div class="icon">🧾</div><h3>Bill Maker</h3><p>Dukaan ka bill banayein — item, GST, kul rakam apne aap, print/PDF.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="background-remove.html">AI Background Remove</a><br><a href="auto-id-crop.html">Auto ID Card Crop</a><br><a href="ocr-text.html">OCR — Photo se Text</a><br><a href="bill-maker.html">Bill Maker</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

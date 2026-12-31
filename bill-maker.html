@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bill Maker — Dukaan ka Bill Banayein — Free Online Tool | TaskNest</title><meta name="description" content="Dukaan ke naam ke saath professional bill banayein — item, rate, GST aur kul rakam apne aap judegi. Print ya PDF karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Bill Maker — Dukaan ka Bill Banayein</h1><p>Dukaan ke naam ke saath professional bill banayein — item, rate, GST aur kul rakam apne aap judegi. Print ya PDF karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox noprint">
+<div class="row"><div><label>Dukaan ka naam<input id="shop" value="TaskNest Digital Service" oninput="draw()"></label></div>
+<div><label>Mobile / Pata<input id="shopInfo" placeholder="Mobile: 9776986830" oninput="draw()"></label></div></div>
+<div class="row3"><div><label>Customer ka naam<input id="cust" oninput="draw()"></label></div>
+<div><label>Bill number<input id="billNo" value="1" oninput="draw()"></label></div>
+<div><label>Template rang<select id="theme" onchange="draw()">
+<option value="#0b4f9c">Neela</option><option value="#078a4b">Hara</option>
+<option value="#ff7a1a">Narangi</option><option value="#17233b">Kala</option></select></label></div></div>
+<h3>Item jodein</h3>
+<div id="items"></div>
+<p><button class="btn blue" onclick="addItem()">+ Item Jodein</button></p>
+<div class="row"><div><label>GST % (0 = bina GST)<input type="number" id="gst" value="0" oninput="draw()"></label></div>
+<div><label>Discount ₹<input type="number" id="disc" value="0" oninput="draw()"></label></div></div>
+<p><button class="btn orange" style="font-size:16px" onclick="window.print()">🖨️ Bill Print / PDF Karein</button></p>
+</div>
+<div class="info" id="bill" style="max-width:760px;margin:22px auto"></div>
+<script>
+function addItem(name,qty,rate){var div=document.createElement('div');div.className='row3';div.style.marginBottom='8px';
+div.innerHTML='<div><label>Item<input class="iname" value="'+(name||'')+'" placeholder="Jaise PAN Card seva" oninput="draw()"></label></div>'
++'<div><label>Quantity<input type="number" class="iqty" value="'+(qty||1)+'" oninput="draw()"></label></div>'
++'<div><label>Rate ₹<input type="number" class="irate" value="'+(rate||0)+'" oninput="draw()"></label></div>';
+document.getElementById('items').appendChild(div);draw();}
+function draw(){var rows='',sub=0;
+document.querySelectorAll('#items > div').forEach(function(div){
+var n=div.querySelector('.iname').value,q=+div.querySelector('.iqty').value||0,r=+div.querySelector('.irate').value||0;
+if(!n&&!r)return;sub+=q*r;
+rows+='<tr><td>'+n+'</td><td>'+q+'</td><td>₹'+r+'</td><td>₹'+(q*r)+'</td></tr>';});
+var gstAmt=sub*(+gst.value||0)/100,total=sub+gstAmt-(+disc.value||0);
+bill.innerHTML='<h2 style="text-align:center;color:'+theme.value+';margin:0">'+shop.value+'</h2>'
++'<p style="text-align:center;color:var(--mut)">'+shopInfo.value+'</p><hr>'
++'<p>Bill No: <b>'+billNo.value+'</b><span style="float:right">Dinank: '+new Date().toLocaleDateString('hi-IN')+'</span><br>'
++'Customer: <b>'+(cust.value||'—')+'</b></p>'
++'<table><tr style="background:'+theme.value+';color:#fff"><td>Item</td><td>Qty</td><td>Rate</td><td>Rakam</td></tr>'+rows+'</table>'
++'<p style="text-align:right;line-height:1.9">Subtotal: ₹'+sub.toFixed(2)
++(gstAmt?'<br>GST ('+gst.value+'%): ₹'+gstAmt.toFixed(2):'')
++(+disc.value?'<br>Discount: −₹'+(+disc.value).toFixed(2):'')
++'<br><b style="font-size:20px">Kul: ₹'+total.toFixed(2)+'</b></p>'
++'<p style="margin-top:40px">Dhanyavaad!<span style="float:right">Hastakshar</span></p>';}
+addItem('Print / Photo seva',1,50);addItem('',1,0);
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="background-remove.html"><div class="icon">✨</div><h3>AI Background Remove</h3><p>Photo ka background apne aap hatakar safed/neela karein — passport photo ke liye.</p></a><a class="card" href="auto-id-crop.html"><div class="icon">✂️</div><h3>Auto ID Card Crop</h3><p>Aadhaar/PAN card ki photo apne aap crop aur saaf kare, PVC print ke liye.</p></a><a class="card" href="ocr-text.html"><div class="icon">🔍</div><h3>OCR — Photo se Text</h3><p>Screenshot/document ka Hindi-English text pehchankar badalne layak banayein.</p></a><a class="card" href="bill-maker.html"><div class="icon">🧾</div><h3>Bill Maker</h3><p>Dukaan ka bill banayein — item, GST, kul rakam apne aap, print/PDF.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="background-remove.html">AI Background Remove</a><br><a href="auto-id-crop.html">Auto ID Card Crop</a><br><a href="ocr-text.html">OCR — Photo se Text</a><br><a href="bill-maker.html">Bill Maker</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

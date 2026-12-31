@@ -7,6 +7,10 @@ WA = "https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20ca
 
 TOOLS = [
  ("qr-print","QR Se Print System","🖨️","Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.","Print"),
+ ("background-remove","AI Background Remove","✨","Photo ka background apne aap hatakar safed/neela karein — passport photo ke liye.","AI Tools"),
+ ("auto-id-crop","Auto ID Card Crop","✂️","Aadhaar/PAN card ki photo apne aap crop aur saaf kare, PVC print ke liye.","AI Tools"),
+ ("ocr-text","OCR — Photo se Text","🔍","Screenshot/document ka Hindi-English text pehchankar badalne layak banayein.","AI Tools"),
+ ("bill-maker","Bill Maker","🧾","Dukaan ka bill banayein — item, GST, kul rakam apne aap, print/PDF.","Document"),
  ("passport-photo","Passport Photo Maker","📸","Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.","Photo"),
  ("photo-resize-kb","Photo / Signature Resize (KB me)","🗜️","Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.","Photo"),
  ("image-merge","Photo Merge / Join","🧩","Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.","Photo"),

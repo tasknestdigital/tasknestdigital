@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Phase 1 AI tools: background remove, auto ID crop, OCR text, bill maker.
+Sab browser me chalta hai — file server par upload nahi hoti.
+"""
+import os
+from build_tools import page, DL
+
+PAGES = {}
+
+# ---------- AI Background Remove ----------
+PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Background Badlein",
+ "Photo ka background apne aap hatakar safed, neela ya koi rang lagayein — passport photo ke liye perfect. AI browser me chalta hai, photo upload nahi hoti.",
+ f"""<div class="toolbox">
+<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<div class="row3"><div><label>Background rang<select id="bg" onchange="redraw()">
+<option value="#ffffff">Safed (White)</option><option value="#3b82f6">Neela (Blue)</option>
+<option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
+<option value="transparent">Transparent (PNG)</option></select></label></div>
+<div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div>
+<div><label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
+<p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
+<div class="out" id="out" style="display:none"></div>
+<p><canvas id="cv" class="preview"></canvas></p>
+<button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
+<a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
+<p style="color:var(--mut)">Pehli baar AI model load hone me kuch second lagenge. Uske baad bina internet bhi chalega (browser cache se). Photo kisi server par nahi jaati.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+<script>{DL}
+var img=null,personCanvas=null;
+file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;personCanvas=null;
+var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;cv.getContext('2d').drawImage(i,0,0);}});}};
+async function runAI(){{if(!img){{alert('Pehle photo chunein');return;}}
+out.style.display='block';out.textContent='✨ AI background hata raha hai… pehli baar thoda samay lagega.';
+runBtn.disabled=true;
+try{{
+var seg=new SelfieSegmentation({{locateFile:function(f){{return 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f;}}}});
+seg.setOptions({{modelSelection:1}});
+await new Promise(function(resolve,reject){{
+seg.onResults(function(res){{
+var c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+var x=c.getContext('2d');
+x.drawImage(res.segmentationMask,0,0,c.width,c.height);
+x.globalCompositeOperation='source-in';x.drawImage(img,0,0);
+personCanvas=c;resolve();}});
+seg.send({{image:img}}).catch(reject);}});
+out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
+dl.style.display='inline-block';redraw();
+}}catch(e){{out.textContent='AI load nahi ho paya. Internet check karke dobara try karein.';}}
+runBtn.disabled=false;}}
+function redraw(){{if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
+cv.width=personCanvas.width;cv.height=personCanvas.height;
+if(bg.value!='transparent'){{x.fillStyle=bg.value;x.fillRect(0,0,cv.width,cv.height);}}
+x.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
+x.drawImage(personCanvas,0,0);x.filter='none';}}
+function dlFile(){{var png=bg.value=='transparent';
+downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.95),
+png?'photo-transparent.png':'photo-background.jpg');}}
+</script>""")
+
+# ---------- Auto ID Crop ----------
+PAGES["auto-id-crop.html"] = page("Auto ID Card Crop — Card Apne Aap Crop",
+ "Aadhaar, PAN, Voter card ki photo daalein — card ke kinare pehchankar apne aap crop aur saaf karega, PVC print ke liye taiyaar.",
+ f"""<div class="toolbox">
+<label>Card ki photo chunein (front ya back)<input type="file" id="file" accept="image/*"></label>
+<div class="row3"><div><label>Kinara kitna kaatein (margin)<input type="range" id="margin" min="-30" max="60" value="8" oninput="process()"></label></div>
+<div><label>Brightness<input type="range" id="br" min="60" max="150" value="105" oninput="process()"></label></div>
+<div><label>Contrast<input type="range" id="ct" min="60" max="150" value="110" oninput="process()"></label></div></div>
+<p><button class="btn" onclick="process()">✂️ Auto Crop Karein</button>
+<button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Crop Photo Download</button>
+<a class="btn orange" href="id-card-print.html">PVC Print Layout Banayein →</a></p>
+<div class="out" id="out" style="display:none"></div>
+<p><canvas id="cv" class="preview"></canvas></p>
+<p style="color:var(--mut)">Tip: Card ko safed ya ek rang ki satah par rakhkar photo lein, auto crop sabse sahi hoga.</p>
+</div>
+<script>{DL}
+var img=null;
+file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;process();}});}};
+function process(){{if(!img)return;
+// chhoti copy par kinare dhoondhein
+var sw=400,sh=Math.round(img.height*sw/img.width);
+var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+var d=sx.getImageData(0,0,sw,sh).data;
+// kone ka rang = background
+function px(x,y){{var i=(y*sw+x)*4;return[d[i],d[i+1],d[i+2]];}}
+var corners=[px(2,2),px(sw-3,2),px(2,sh-3),px(sw-3,sh-3)];
+var bg=[0,1,2].map(function(k){{return corners.reduce((a,c)=>a+c[k],0)/4;}});
+var minX=sw,minY=sh,maxX=0,maxY=0,found=false;
+for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){{var i=(y*sw+x)*4;
+var diff=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
+if(diff>90){{found=true;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}}}
+if(!found){{minX=0;minY=0;maxX=sw-1;maxY=sh-1;}}
+var m=+margin.value,scale=img.width/sw;
+var X=Math.max(0,(minX-m)*scale),Y=Math.max(0,(minY-m)*scale);
+var W=Math.min(img.width-X,(maxX-minX+2*m)*scale),H=Math.min(img.height-Y,(maxY-minY+2*m)*scale);
+var cv=document.getElementById('cv');cv.width=Math.round(W);cv.height=Math.round(H);
+var ctx=cv.getContext('2d');
+ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
+ctx.drawImage(img,X,Y,W,H,0,0,cv.width,cv.height);ctx.filter='none';
+out.style.display='block';
+out.textContent='✅ Card crop ho gaya: '+cv.width+'×'+cv.height+' px. Margin slider se kinara theek kar sakte hain.';
+dl.style.display='inline-block';}}
+function dlFile(){{downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'id-card-crop.jpg');}}
+</script>""")
+
+# ---------- OCR Text Extract / Edit ----------
+PAGES["ocr-text.html"] = page("OCR — Photo se Text Nikalein aur Badlein",
+ "Screenshot, document ya photo ka text apne aap pehchankar likhne layak banayein — Hindi aur English dono. Text badalkar copy ya download karein.",
+ f"""<div class="toolbox">
+<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*"></label>
+<label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
+<option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label>
+<p><img id="prev" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></p>
+<p><button class="btn" id="runBtn" onclick="runOCR()">🔍 Text Pehchanein (OCR)</button></p>
+<div class="out" id="out" style="display:none"></div>
+<label>Nikla hua text (badal sakte hain)<textarea id="text" rows="12" placeholder="OCR ke baad text yahan aayega…"></textarea></label>
+<p><button class="btn blue" onclick="copyText()">Text Copy Karein</button>
+<button class="btn orange" onclick="dlText()">Text File Download</button></p>
+<p style="color:var(--mut)">Pehli baar Hindi/English model load hone me samay lagega. Photo server par upload nahi hoti.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>{DL}
+file.onchange=function(){{if(file.files[0])prev.src=URL.createObjectURL(file.files[0]);}};
+async function runOCR(){{if(!file.files[0]){{alert('Pehle photo chunein');return;}}
+out.style.display='block';out.textContent='🔍 Text pehchana ja raha hai…';runBtn.disabled=true;
+try{{var res=await Tesseract.recognize(file.files[0],lang.value,{{
+logger:function(m){{if(m.status=='recognizing text')out.textContent='🔍 Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}}}});
+text.value=res.data.text.trim();
+out.textContent='✅ Text nikal gaya. Galti ho to upar box me theek karke copy/download karein.';
+}}catch(e){{out.textContent='OCR nahi ho paya. Internet check karke dobara try karein.';}}
+runBtn.disabled=false;}}
+function copyText(){{navigator.clipboard.writeText(text.value);out.style.display='block';out.textContent='✅ Text copy ho gaya.';}}
+function dlText(){{downloadURL(URL.createObjectURL(new Blob([text.value],{{type:'text/plain'}})),'tasknest-text.txt');}}
+</script>""")
+
+# ---------- Bill Maker ----------
+PAGES["bill-maker.html"] = page("Bill Maker — Dukaan ka Bill Banayein",
+ "Dukaan ke naam ke saath professional bill banayein — item, rate, GST aur kul rakam apne aap judegi. Print ya PDF karein.",
+ f"""<div class="toolbox noprint">
+<div class="row"><div><label>Dukaan ka naam<input id="shop" value="TaskNest Digital Service" oninput="draw()"></label></div>
+<div><label>Mobile / Pata<input id="shopInfo" placeholder="Mobile: 9776986830" oninput="draw()"></label></div></div>
+<div class="row3"><div><label>Customer ka naam<input id="cust" oninput="draw()"></label></div>
+<div><label>Bill number<input id="billNo" value="1" oninput="draw()"></label></div>
+<div><label>Template rang<select id="theme" onchange="draw()">
+<option value="#0b4f9c">Neela</option><option value="#078a4b">Hara</option>
+<option value="#ff7a1a">Narangi</option><option value="#17233b">Kala</option></select></label></div></div>
+<h3>Item jodein</h3>
+<div id="items"></div>
+<p><button class="btn blue" onclick="addItem()">+ Item Jodein</button></p>
+<div class="row"><div><label>GST % (0 = bina GST)<input type="number" id="gst" value="0" oninput="draw()"></label></div>
+<div><label>Discount ₹<input type="number" id="disc" value="0" oninput="draw()"></label></div></div>
+<p><button class="btn orange" style="font-size:16px" onclick="window.print()">🖨️ Bill Print / PDF Karein</button></p>
+</div>
+<div class="info" id="bill" style="max-width:760px;margin:22px auto"></div>
+<script>
+function addItem(name,qty,rate){{var div=document.createElement('div');div.className='row3';div.style.marginBottom='8px';
+div.innerHTML='<div><label>Item<input class="iname" value="'+(name||'')+'" placeholder="Jaise PAN Card seva" oninput="draw()"></label></div>'
++'<div><label>Quantity<input type="number" class="iqty" value="'+(qty||1)+'" oninput="draw()"></label></div>'
++'<div><label>Rate ₹<input type="number" class="irate" value="'+(rate||0)+'" oninput="draw()"></label></div>';
+document.getElementById('items').appendChild(div);draw();}}
+function draw(){{var rows='',sub=0;
+document.querySelectorAll('#items > div').forEach(function(div){{
+var n=div.querySelector('.iname').value,q=+div.querySelector('.iqty').value||0,r=+div.querySelector('.irate').value||0;
+if(!n&&!r)return;sub+=q*r;
+rows+='<tr><td>'+n+'</td><td>'+q+'</td><td>₹'+r+'</td><td>₹'+(q*r)+'</td></tr>';}});
+var gstAmt=sub*(+gst.value||0)/100,total=sub+gstAmt-(+disc.value||0);
+bill.innerHTML='<h2 style="text-align:center;color:'+theme.value+';margin:0">'+shop.value+'</h2>'
++'<p style="text-align:center;color:var(--mut)">'+shopInfo.value+'</p><hr>'
++'<p>Bill No: <b>'+billNo.value+'</b><span style="float:right">Dinank: '+new Date().toLocaleDateString('hi-IN')+'</span><br>'
++'Customer: <b>'+(cust.value||'—')+'</b></p>'
++'<table><tr style="background:'+theme.value+';color:#fff"><td>Item</td><td>Qty</td><td>Rate</td><td>Rakam</td></tr>'+rows+'</table>'
++'<p style="text-align:right;line-height:1.9">Subtotal: ₹'+sub.toFixed(2)
++(gstAmt?'<br>GST ('+gst.value+'%): ₹'+gstAmt.toFixed(2):'')
++(+disc.value?'<br>Discount: −₹'+(+disc.value).toFixed(2):'')
++'<br><b style="font-size:20px">Kul: ₹'+total.toFixed(2)+'</b></p>'
++'<p style="margin-top:40px">Dhanyavaad!<span style="float:right">Hastakshar</span></p>';}}
+addItem('Print / Photo seva',1,50);addItem('',1,0);
+</script>""")
+
+def build():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name, content in PAGES.items():
+        with open(os.path.join(here, name), "w", encoding="utf-8") as fh:
+            fh.write(content)
+    sm_path = os.path.join(here, "sitemap.xml")
+    if os.path.exists(sm_path):
+        sm = open(sm_path, encoding="utf-8").read()
+        add = "".join(f"<url><loc>https://www.tasknest.me/{n}</loc></url>\n" for n in sorted(PAGES) if n not in sm)
+        open(sm_path, "w", encoding="utf-8").write(sm.replace("</urlset>", add + "</urlset>"))
+    print(f"{len(PAGES)} AI tool pages generated")
+    return sorted(PAGES)
+
+if __name__ == "__main__":
+    for f in build(): print(f)

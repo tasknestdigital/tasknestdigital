@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto ID Card Crop — Card Apne Aap Crop — Free Online Tool | TaskNest</title><meta name="description" content="Aadhaar, PAN, Voter card ki photo daalein — card ke kinare pehchankar apne aap crop aur saaf karega, PVC print ke liye taiyaar.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Auto ID Card Crop — Card Apne Aap Crop</h1><p>Aadhaar, PAN, Voter card ki photo daalein — card ke kinare pehchankar apne aap crop aur saaf karega, PVC print ke liye taiyaar.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Card ki photo chunein (front ya back)<input type="file" id="file" accept="image/*"></label>
+<div class="row3"><div><label>Kinara kitna kaatein (margin)<input type="range" id="margin" min="-30" max="60" value="8" oninput="process()"></label></div>
+<div><label>Brightness<input type="range" id="br" min="60" max="150" value="105" oninput="process()"></label></div>
+<div><label>Contrast<input type="range" id="ct" min="60" max="150" value="110" oninput="process()"></label></div></div>
+<p><button class="btn" onclick="process()">✂️ Auto Crop Karein</button>
+<button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Crop Photo Download</button>
+<a class="btn orange" href="id-card-print.html">PVC Print Layout Banayein →</a></p>
+<div class="out" id="out" style="display:none"></div>
+<p><canvas id="cv" class="preview"></canvas></p>
+<p style="color:var(--mut)">Tip: Card ko safed ya ek rang ki satah par rakhkar photo lein, auto crop sabse sahi hoga.</p>
+</div>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+var img=null;
+file.onchange=function(){if(file.files[0])loadImg(file.files[0],function(i){img=i;process();});};
+function process(){if(!img)return;
+// chhoti copy par kinare dhoondhein
+var sw=400,sh=Math.round(img.height*sw/img.width);
+var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+var d=sx.getImageData(0,0,sw,sh).data;
+// kone ka rang = background
+function px(x,y){var i=(y*sw+x)*4;return[d[i],d[i+1],d[i+2]];}
+var corners=[px(2,2),px(sw-3,2),px(2,sh-3),px(sw-3,sh-3)];
+var bg=[0,1,2].map(function(k){return corners.reduce((a,c)=>a+c[k],0)/4;});
+var minX=sw,minY=sh,maxX=0,maxY=0,found=false;
+for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){var i=(y*sw+x)*4;
+var diff=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
+if(diff>90){found=true;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
+if(!found){minX=0;minY=0;maxX=sw-1;maxY=sh-1;}
+var m=+margin.value,scale=img.width/sw;
+var X=Math.max(0,(minX-m)*scale),Y=Math.max(0,(minY-m)*scale);
+var W=Math.min(img.width-X,(maxX-minX+2*m)*scale),H=Math.min(img.height-Y,(maxY-minY+2*m)*scale);
+var cv=document.getElementById('cv');cv.width=Math.round(W);cv.height=Math.round(H);
+var ctx=cv.getContext('2d');
+ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
+ctx.drawImage(img,X,Y,W,H,0,0,cv.width,cv.height);ctx.filter='none';
+out.style.display='block';
+out.textContent='✅ Card crop ho gaya: '+cv.width+'×'+cv.height+' px. Margin slider se kinara theek kar sakte hain.';
+dl.style.display='inline-block';}
+function dlFile(){downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'id-card-crop.jpg');}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="background-remove.html"><div class="icon">✨</div><h3>AI Background Remove</h3><p>Photo ka background apne aap hatakar safed/neela karein — passport photo ke liye.</p></a><a class="card" href="auto-id-crop.html"><div class="icon">✂️</div><h3>Auto ID Card Crop</h3><p>Aadhaar/PAN card ki photo apne aap crop aur saaf kare, PVC print ke liye.</p></a><a class="card" href="ocr-text.html"><div class="icon">🔍</div><h3>OCR — Photo se Text</h3><p>Screenshot/document ka Hindi-English text pehchankar badalne layak banayein.</p></a><a class="card" href="bill-maker.html"><div class="icon">🧾</div><h3>Bill Maker</h3><p>Dukaan ka bill banayein — item, GST, kul rakam apne aap, print/PDF.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="background-remove.html">AI Background Remove</a><br><a href="auto-id-crop.html">Auto ID Card Crop</a><br><a href="ocr-text.html">OCR — Photo se Text</a><br><a href="bill-maker.html">Bill Maker</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

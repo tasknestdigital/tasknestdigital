@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Background Remove — Photo ka Background Badlein — Free Online Tool | TaskNest</title><meta name="description" content="Photo ka background apne aap hatakar safed, neela ya koi rang lagayein — passport photo ke liye perfect. AI browser me chalta hai, photo upload nahi hoti.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>AI Background Remove — Photo ka Background Badlein</h1><p>Photo ka background apne aap hatakar safed, neela ya koi rang lagayein — passport photo ke liye perfect. AI browser me chalta hai, photo upload nahi hoti.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<div class="row3"><div><label>Background rang<select id="bg" onchange="redraw()">
+<option value="#ffffff">Safed (White)</option><option value="#3b82f6">Neela (Blue)</option>
+<option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
+<option value="transparent">Transparent (PNG)</option></select></label></div>
+<div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div>
+<div><label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
+<p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
+<div class="out" id="out" style="display:none"></div>
+<p><canvas id="cv" class="preview"></canvas></p>
+<button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
+<a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
+<p style="color:var(--mut)">Pehli baar AI model load hone me kuch second lagenge. Uske baad bina internet bhi chalega (browser cache se). Photo kisi server par nahi jaati.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+var img=null,personCanvas=null;
+file.onchange=function(){if(file.files[0])loadImg(file.files[0],function(i){img=i;personCanvas=null;
+var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;cv.getContext('2d').drawImage(i,0,0);});};
+async function runAI(){if(!img){alert('Pehle photo chunein');return;}
+out.style.display='block';out.textContent='✨ AI background hata raha hai… pehli baar thoda samay lagega.';
+runBtn.disabled=true;
+try{
+var seg=new SelfieSegmentation({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f;}});
+seg.setOptions({modelSelection:1});
+await new Promise(function(resolve,reject){
+seg.onResults(function(res){
+var c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+var x=c.getContext('2d');
+x.drawImage(res.segmentationMask,0,0,c.width,c.height);
+x.globalCompositeOperation='source-in';x.drawImage(img,0,0);
+personCanvas=c;resolve();});
+seg.send({image:img}).catch(reject);});
+out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
+dl.style.display='inline-block';redraw();
+}catch(e){out.textContent='AI load nahi ho paya. Internet check karke dobara try karein.';}
+runBtn.disabled=false;}
+function redraw(){if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
+cv.width=personCanvas.width;cv.height=personCanvas.height;
+if(bg.value!='transparent'){x.fillStyle=bg.value;x.fillRect(0,0,cv.width,cv.height);}
+x.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
+x.drawImage(personCanvas,0,0);x.filter='none';}
+function dlFile(){var png=bg.value=='transparent';
+downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.95),
+png?'photo-transparent.png':'photo-background.jpg');}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="background-remove.html"><div class="icon">✨</div><h3>AI Background Remove</h3><p>Photo ka background apne aap hatakar safed/neela karein — passport photo ke liye.</p></a><a class="card" href="auto-id-crop.html"><div class="icon">✂️</div><h3>Auto ID Card Crop</h3><p>Aadhaar/PAN card ki photo apne aap crop aur saaf kare, PVC print ke liye.</p></a><a class="card" href="ocr-text.html"><div class="icon">🔍</div><h3>OCR — Photo se Text</h3><p>Screenshot/document ka Hindi-English text pehchankar badalne layak banayein.</p></a><a class="card" href="bill-maker.html"><div class="icon">🧾</div><h3>Bill Maker</h3><p>Dukaan ka bill banayein — item, GST, kul rakam apne aap, print/PDF.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="background-remove.html">AI Background Remove</a><br><a href="auto-id-crop.html">Auto ID Card Crop</a><br><a href="ocr-text.html">OCR — Photo se Text</a><br><a href="bill-maker.html">Bill Maker</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>
