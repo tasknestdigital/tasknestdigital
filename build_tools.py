@@ -64,6 +64,14 @@ a{text-decoration:none;color:inherit}
 .side-link.on .ic{background:#ffffff2b}
 .main{flex:1;min-width:0;padding:26px 30px 60px}
 .crumb{font-size:13px;color:var(--mut);margin-bottom:8px}.crumb a{color:var(--blue);font-weight:600}
+html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:6px 0 4px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px #0b4f9c0d}
+.step .num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0b4f9c,#1273d6);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;height:100%}.card p:last-child{margin-top:auto;padding-top:10px}
+.side-link{font-size:13.5px;padding:8px 9px}.side-link .ic{width:27px;height:27px;flex-basis:27px;font-size:14px}
 .main h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
 .lead{color:var(--mut);font-size:15.5px;margin:0 0 14px;max-width:820px;line-height:1.55}
 .badge{display:inline-block;background:#e7f7ee;color:#056b39;border:1px solid #b9e8cc;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:20px}
@@ -140,7 +148,7 @@ def sidebar(active_title):
             html += f'<a class="side-link{on}" href="{t[0]}.html"><span class="ic">{t[2]}</span>{t[1]}</a>'
     return html
 
-def page(title, desc, body, scripts=""):
+def page(title, desc, body, scripts="", badge="🔒 File browser me hi process hoti hai — server par upload nahi hoti"):
     return f"""<!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — Free Online Tool | TaskNest</title><meta name="description" content="{desc}">
@@ -154,7 +162,7 @@ def page(title, desc, body, scripts=""):
 <main class="main">
 <div class="crumb"><a href="index.html">Home</a> › <a href="tools.html">Cyber Cafe Tools</a></div>
 <h1>{title}</h1><p class="lead">{desc}</p>
-<span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
+{f'<span class="badge">{badge}</span>' if badge else ""}
 {body}
 </main></div>
 <div class="appfoot"><b>TaskNest Digital Service</b> · WhatsApp: +91 9776986830 · Email: support@tasknest.me ·
@@ -255,12 +263,14 @@ def hub():
     body = f"""
 <div class="search" style="margin:0 0 22px;box-shadow:0 8px 24px #0b4f9c14"><input id="q" placeholder="Tool search karein… jaise passport, pdf, merge" oninput="filterCards()"></div>
 <div class="cats">{chips}</div><div class="grid">{cards}</div>
+<div class="warn" id="none" style="display:none;margin-top:18px">😕 Is naam ka koi tool nahi mila. Doosra shabd try karein — jaise <b>photo</b>, <b>pdf</b>, <b>card</b>, <b>bill</b>.</div>
 <div class="warn" style="margin-top:24px">🔒 <b>Privacy:</b> Saare tools aapke browser me chalte hain. Customer ki photo/PDF kisi server par upload nahi hoti, isliye Aadhaar/PAN jaise document bhi surakshit tareeke se print layout me lagaye ja sakte hain.</div>
 <script>
 var activeCat='Sabhi';
 function setCat(el,c){{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');filterCards();}}
 function filterCards(){{var q=document.getElementById('q').value.toLowerCase();
-document.querySelectorAll('.tcard').forEach(function(d){{d.style.display=((activeCat=='Sabhi'||d.dataset.cat==activeCat)&&d.dataset.text.includes(q))?'':'none';}});}}
+var n=0;document.querySelectorAll('.tcard').forEach(function(d){{var ok=(activeCat=='Sabhi'||d.dataset.cat==activeCat)&&d.dataset.text.includes(q);d.style.display=ok?'':'none';if(ok)n++;}});
+document.getElementById('none').style.display=n?'none':'block';}}
 </script>"""
     return page("Cyber Cafe Tools — Sabhi Kaam Ek Website Par",
                 "Passport photo, photo merge, PDF merge/split, card print, resume, QR code aur sarkari portal links — cyber cafe ka lagbhag har kaam ek hi website par, bilkul free.",
@@ -287,7 +297,10 @@ PAGES["passport-photo.html"] = page("Passport Photo Maker",
 var img=null,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;draw();}});}};
 ['zoom','ox','oy','br','ct'].forEach(function(id){{document.getElementById(id).oninput=draw;}});
-function draw(){{ctx.fillStyle='#fff';ctx.fillRect(0,0,413,531);if(!img)return;
+function draw(){{ctx.fillStyle='#f4f9ff';ctx.fillRect(0,0,413,531);
+if(!img){{ctx.fillStyle='#5b6b82';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
+ctx.fillText('📸 Photo yahan',206,250);ctx.fillText('dikhegi',206,295);
+ctx.font='22px sans-serif';ctx.fillText('Upar se photo chunein',206,345);return;}}
 ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
 var z=zoom.value/100,scale=Math.max(413/img.width,531/img.height)*z;
 var w=img.width*scale,h=img.height*scale;
@@ -303,9 +316,9 @@ var totalW=cols*pw+(cols-1)*gap,sx=Math.round((c.width-totalW)/2),sy=is46?40:120
 for(var r=0;r<rows;r++)for(var col=0;col<cols&&k<n;col++,k++){{
 x.drawImage(cv,sx+col*(pw+gap),sy+r*(ph+gap));x.strokeStyle='#bbb';x.strokeRect(sx+col*(pw+gap),sy+r*(ph+gap),pw,ph);}}
 return c;}}
-function dlSingle(){{downloadURL(cv.toDataURL('image/jpeg',0.95),'passport-photo.jpg');}}
-function dlSheet(){{downloadURL(sheetCanvas().toDataURL('image/jpeg',0.95),'passport-sheet.jpg');}}
-function printSheet(){{var w=window.open('');w.document.write('<img src="'+sheetCanvas().toDataURL()+'" style="width:100%">');w.document.close();w.focus();setTimeout(function(){{w.print();}},400);}}
+function dlSingle(){{if(!img){{alert('Pehle photo chunein, phir download karein.');return;}}downloadURL(cv.toDataURL('image/jpeg',0.95),'passport-photo.jpg');}}
+function dlSheet(){{if(!img){{alert('Pehle photo chunein, phir sheet banayein.');return;}}downloadURL(sheetCanvas().toDataURL('image/jpeg',0.95),'passport-sheet.jpg');}}
+function printSheet(){{if(!img){{alert('Pehle photo chunein, phir print karein.');return;}}var w=window.open('');w.document.write('<img src="'+sheetCanvas().toDataURL()+'" style="width:100%">');w.document.close();w.focus();setTimeout(function(){{w.print();}},400);}}
 draw();
 </script>""")
 
@@ -570,10 +583,10 @@ downloadURL(img?img.src:c.toDataURL(),'qr-code.png');}};
 </script>""")
 
 # ---------- Calculator ----------
-PAGES["calculator.html"] = page("Age / EMI / GST Calculator",
+PAGES["calculator.html"] = page("Age / EMI / GST / Percentage Calculator",
  "Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.",
  f"""<div class="toolbox"><h3>Umar (Age) Calculator</h3>
-<div class="row"><div><label>Janm tithi<input type="date" id="dob"></label></div>
+<div class="row"><div><label>Janm tithi (din/mahina/saal)<input type="date" id="dob" lang="hi-IN"></label></div>
 <div><label>Kis date tak<input type="date" id="till"></label></div></div>
 <p><button class="btn" onclick="age()">Umar Nikalein</button></p><div class="out" id="ageOut" style="display:none"></div>
 <hr><h3>Loan EMI Calculator</h3>
@@ -586,6 +599,10 @@ PAGES["calculator.html"] = page("Age / EMI / GST Calculator",
 <div><label>GST %<input type="number" id="gpct" value="18"></label></div>
 <div><label>Tarika<select id="gtype"><option value="add">GST jodein</option><option value="remove">GST hatayein (kul rakam se)</option></select></label></div></div>
 <p><button class="btn orange" onclick="gst()">GST Nikalein</button></p><div class="out" id="gstOut" style="display:none"></div>
+<hr><h3>Percentage Calculator</h3>
+<div class="row"><div><label>Kul ank / rakam<input type="number" id="ptotal" value="500"></label></div>
+<div><label>Mile ank / rakam<input type="number" id="pgot" value="350"></label></div></div>
+<p><button class="btn" onclick="pct()">Percentage Nikalein</button></p><div class="out" id="pctOut" style="display:none"></div>
 </div>
 <script>
 till.value=new Date().toISOString().slice(0,10);
@@ -598,6 +615,9 @@ function emi(){{var P=+amt.value,r=+rate.value/1200,n=+months.value;
 var e=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
 emiOut.style.display='block';
 emiOut.innerHTML='Mahine ki EMI: ₹'+Math.round(e).toLocaleString('en-IN')+'<br>Kul bhugtan: ₹'+Math.round(e*n).toLocaleString('en-IN')+'<br>Kul byaj: ₹'+Math.round(e*n-P).toLocaleString('en-IN');}}
+function pct(){{var t=+ptotal.value,g=+pgot.value;
+pctOut.style.display='block';
+pctOut.textContent=t?('Percentage: '+(g/t*100).toFixed(2)+'%'):'Kul ank sahi bharein.';}}
 function gst(){{var a=+gamt.value,p=+gpct.value,base,tax,total;
 if(gtype.value=='add'){{base=a;tax=a*p/100;total=a+tax;}}
 else{{total=a;base=a*100/(100+p);tax=total-base;}}

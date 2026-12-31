@@ -8,7 +8,8 @@ PAGES = {}
 # ---------- Landing + Shop QR Poster Generator ----------
 PAGES["qr-print.html"] = page("TaskNest QR Print — QR Scan Karke Print",
  "Customer dukaan ka QR scan kare, phone se file bheje, payment kare aur print apne aap nikle — bina WhatsApp, bina pen drive.",
- f"""<div class="steps">
+ f"""<div class="warn" style="margin-bottom:20px">🚧 <b>Ye system abhi demo mode me hai.</b> Customer ke phone se dukaan tak file pahunchane wala hissa (backend) judna baki hai. Abhi aap QR poster banakar aur demo page dekhkar samajh sakte hain ki system kaise chalega.</div>
+<div class="steps">
 <div class="step"><div class="num">1</div><h3>Customer QR scan kare</h3><p>Dukaan counter par laga QR phone camera se scan kare. Koi app nahi chahiye.</p></div>
 <div class="step"><div class="num">2</div><h3>File bheje aur payment kare</h3><p>PDF/photo upload kare, Black-White ya Colour, page aur copy chune, UPI ya counter par payment kare.</p></div>
 <div class="step"><div class="num">3</div><h3>Print apne aap nikle</h3><p>Job seedha dukaan ke dashboard par aayega. Print Agent judne par printer apne aap print karega aur file delete ho jayegi.</p></div>
@@ -48,7 +49,7 @@ poster.innerHTML='<h2 style="color:var(--blue)">'+shop.value+'</h2><p style="fon
 +'<p style="color:var(--mut)">Phone se file bhejein, payment karein, print yahi milega.<br>WhatsApp / Pen Drive ki zarurat nahi.</p>';
 new QRCode(document.getElementById('qrbox'),{{text:link,width:300,height:300}});
 pr.style.display='inline-block';}}
-</script>""")
+</script>""", badge="🚧 Demo mode — backend judna baki hai")
 
 # ---------- Customer Upload Page ----------
 PAGES["print-upload.html"] = page("Print Ke Liye File Bhejein",

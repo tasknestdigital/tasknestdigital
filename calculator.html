@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Age / EMI / GST Calculator — Free Online Tool | TaskNest</title><meta name="description" content="Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.">
+<title>Age / EMI / GST / Percentage Calculator — Free Online Tool | TaskNest</title><meta name="description" content="Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.">
 <style>
 :root{--ink:#0f1e33;--blue:#0b4f9c;--orange:#ff7a1a;--green:#078a4b;--mut:#5b6b82;--line:#dbe4f0;--bg:#eef3f9}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -23,6 +23,14 @@ a{text-decoration:none;color:inherit}
 .side-link.on .ic{background:#ffffff2b}
 .main{flex:1;min-width:0;padding:26px 30px 60px}
 .crumb{font-size:13px;color:var(--mut);margin-bottom:8px}.crumb a{color:var(--blue);font-weight:600}
+html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:6px 0 4px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px #0b4f9c0d}
+.step .num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0b4f9c,#1273d6);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;height:100%}.card p:last-child{margin-top:auto;padding-top:10px}
+.side-link{font-size:13.5px;padding:8px 9px}.side-link .ic{width:27px;height:27px;flex-basis:27px;font-size:14px}
 .main h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
 .lead{color:var(--mut);font-size:15.5px;margin:0 0 14px;max-width:820px;line-height:1.55}
 .badge{display:inline-block;background:#e7f7ee;color:#056b39;border:1px solid #b9e8cc;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:20px}
@@ -90,13 +98,13 @@ a{text-decoration:none;color:inherit}
 <nav><a href="tools.html">🛠️ Sabhi Tools</a><a href="services.html">Services</a><a href="partner.html">Partner</a><a href="contact.html">Contact</a>
 <a class="wa" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></nav></div>
 <div class="shell">
-<aside class="sidebar"><h4>Print</h4><a class="side-link" href="qr-print.html"><span class="ic">🖨️</span>QR Se Print System</a><a class="side-link" href="id-card-print.html"><span class="ic">🪪</span>Aadhaar / PAN Card Print</a><h4>AI Tools</h4><a class="side-link" href="background-remove.html"><span class="ic">✨</span>AI Background Remove</a><a class="side-link" href="auto-id-crop.html"><span class="ic">✂️</span>Auto ID Card Crop</a><a class="side-link" href="ocr-text.html"><span class="ic">🔍</span>OCR — Photo se Text</a><h4>Document</h4><a class="side-link" href="bill-maker.html"><span class="ic">🧾</span>Bill Maker</a><a class="side-link" href="resume-maker.html"><span class="ic">💼</span>Resume / Biodata Maker</a><a class="side-link" href="letter-generator.html"><span class="ic">✉️</span>Application / Letter Generator</a><h4>Photo</h4><a class="side-link" href="passport-photo.html"><span class="ic">📸</span>Passport Photo Maker</a><a class="side-link" href="photo-resize-kb.html"><span class="ic">🗜️</span>Photo / Signature Resize (KB me)</a><a class="side-link" href="image-merge.html"><span class="ic">🧩</span>Photo Merge / Join</a><a class="side-link" href="image-convert.html"><span class="ic">🎨</span>Photo Convert / Edit</a><h4>PDF</h4><a class="side-link" href="image-to-pdf.html"><span class="ic">📄</span>Photo se PDF</a><a class="side-link" href="pdf-tools.html"><span class="ic">📚</span>PDF Merge / Split / Rotate</a><a class="side-link" href="pdf-to-image.html"><span class="ic">🖼️</span>PDF se Photo (JPG)</a><h4>Utility</h4><a class="side-link" href="qr-generator.html"><span class="ic">🔳</span>QR Code Generator</a><a class="side-link on" href="calculator.html"><span class="ic">🧮</span>Age / EMI / GST Calculator</a><a class="side-link" href="govt-links.html"><span class="ic">🏛️</span>Sarkari Portal Links</a></aside>
+<aside class="sidebar"><h4>Print</h4><a class="side-link" href="qr-print.html"><span class="ic">🖨️</span>QR Se Print System</a><a class="side-link" href="id-card-print.html"><span class="ic">🪪</span>Aadhaar / PAN Card Print</a><h4>AI Tools</h4><a class="side-link" href="background-remove.html"><span class="ic">✨</span>AI Background Remove</a><a class="side-link" href="auto-id-crop.html"><span class="ic">✂️</span>Auto ID Card Crop</a><a class="side-link" href="ocr-text.html"><span class="ic">🔍</span>OCR — Photo se Text</a><h4>Document</h4><a class="side-link" href="bill-maker.html"><span class="ic">🧾</span>Bill Maker</a><a class="side-link" href="resume-maker.html"><span class="ic">💼</span>Resume / Biodata Maker</a><a class="side-link" href="letter-generator.html"><span class="ic">✉️</span>Application / Letter Generator</a><h4>Photo</h4><a class="side-link" href="passport-photo.html"><span class="ic">📸</span>Passport Photo Maker</a><a class="side-link" href="photo-resize-kb.html"><span class="ic">🗜️</span>Photo / Signature Resize (KB me)</a><a class="side-link" href="image-merge.html"><span class="ic">🧩</span>Photo Merge / Join</a><a class="side-link" href="image-convert.html"><span class="ic">🎨</span>Photo Convert / Edit</a><h4>PDF</h4><a class="side-link" href="image-to-pdf.html"><span class="ic">📄</span>Photo se PDF</a><a class="side-link" href="pdf-tools.html"><span class="ic">📚</span>PDF Merge / Split / Rotate</a><a class="side-link" href="pdf-to-image.html"><span class="ic">🖼️</span>PDF se Photo (JPG)</a><h4>Utility</h4><a class="side-link" href="qr-generator.html"><span class="ic">🔳</span>QR Code Generator</a><a class="side-link" href="calculator.html"><span class="ic">🧮</span>Age / EMI / GST Calculator</a><a class="side-link" href="govt-links.html"><span class="ic">🏛️</span>Sarkari Portal Links</a></aside>
 <main class="main">
 <div class="crumb"><a href="index.html">Home</a> › <a href="tools.html">Cyber Cafe Tools</a></div>
-<h1>Age / EMI / GST Calculator</h1><p class="lead">Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.</p>
+<h1>Age / EMI / GST / Percentage Calculator</h1><p class="lead">Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox"><h3>Umar (Age) Calculator</h3>
-<div class="row"><div><label>Janm tithi<input type="date" id="dob"></label></div>
+<div class="row"><div><label>Janm tithi (din/mahina/saal)<input type="date" id="dob" lang="hi-IN"></label></div>
 <div><label>Kis date tak<input type="date" id="till"></label></div></div>
 <p><button class="btn" onclick="age()">Umar Nikalein</button></p><div class="out" id="ageOut" style="display:none"></div>
 <hr><h3>Loan EMI Calculator</h3>
@@ -109,6 +117,10 @@ a{text-decoration:none;color:inherit}
 <div><label>GST %<input type="number" id="gpct" value="18"></label></div>
 <div><label>Tarika<select id="gtype"><option value="add">GST jodein</option><option value="remove">GST hatayein (kul rakam se)</option></select></label></div></div>
 <p><button class="btn orange" onclick="gst()">GST Nikalein</button></p><div class="out" id="gstOut" style="display:none"></div>
+<hr><h3>Percentage Calculator</h3>
+<div class="row"><div><label>Kul ank / rakam<input type="number" id="ptotal" value="500"></label></div>
+<div><label>Mile ank / rakam<input type="number" id="pgot" value="350"></label></div></div>
+<p><button class="btn" onclick="pct()">Percentage Nikalein</button></p><div class="out" id="pctOut" style="display:none"></div>
 </div>
 <script>
 till.value=new Date().toISOString().slice(0,10);
@@ -121,6 +133,9 @@ function emi(){var P=+amt.value,r=+rate.value/1200,n=+months.value;
 var e=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
 emiOut.style.display='block';
 emiOut.innerHTML='Mahine ki EMI: ₹'+Math.round(e).toLocaleString('en-IN')+'<br>Kul bhugtan: ₹'+Math.round(e*n).toLocaleString('en-IN')+'<br>Kul byaj: ₹'+Math.round(e*n-P).toLocaleString('en-IN');}
+function pct(){var t=+ptotal.value,g=+pgot.value;
+pctOut.style.display='block';
+pctOut.textContent=t?('Percentage: '+(g/t*100).toFixed(2)+'%'):'Kul ank sahi bharein.';}
 function gst(){var a=+gamt.value,p=+gpct.value,base,tax,total;
 if(gtype.value=='add'){base=a;tax=a*p/100;total=a+tax;}
 else{total=a;base=a*100/(100+p);tax=total-base;}
