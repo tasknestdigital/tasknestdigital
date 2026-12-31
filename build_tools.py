@@ -102,7 +102,7 @@ html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .appfoot{border-top:1px solid var(--line);background:#fff;padding:20px 30px;color:var(--mut);font-size:13px;line-height:1.6}
 .appfoot a{color:var(--blue);font-weight:600}
-@media(max-width:900px){.shell{flex-direction:column}
+@media(max-width:900px){.topbar{flex-wrap:wrap;padding:10px 14px;gap:8px}.topbar nav{margin-left:0}.topbar nav a{padding:7px 9px;font-size:13px}.toolbox{padding:18px 14px}.btn{width:100%;text-align:center;margin:5px 0}.shell{flex-direction:column}
 .sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px}
 .sidebar h4{display:none}.side-link{white-space:nowrap;padding:7px 12px 7px 7px;border:1px solid var(--line)}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
@@ -278,47 +278,92 @@ document.getElementById('none').style.display=n?'none':'block';}}
 
 # ---------- Passport Photo ----------
 PAGES["passport-photo.html"] = page("Passport Photo Maker",
- "Customer ki photo se passport size photo (35×45 mm) aur print sheet banayein — crop, zoom aur copies set karke.",
+ "Photo se passport size photo (35×45 mm) banayein — photo ko ungli/mouse se ghaseetkar sahi jagah rakhein, naam-date jodein aur print sheet nikalein.",
  f"""<div class="toolbox">
 <label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
-<div class="row"><div><label>Zoom (photo frame me poori bharegi)<input type="range" id="zoom" min="100" max="300" value="100"></label>
-<label>Left / Right<input type="range" id="ox" min="-200" max="200" value="0"></label>
-<label>Up / Down<input type="range" id="oy" min="-200" max="200" value="0"></label></div>
-<div><label>Brightness<input type="range" id="br" min="50" max="150" value="100"></label>
-<label>Contrast<input type="range" id="ct" min="50" max="150" value="100"></label>
-<label>Paper size<select id="paper"><option value="a4" selected>A4 Paper</option><option value="4x6">4×6 inch Photo Paper</option></select></label>
-<label>Sheet me copies<select id="copies"><option>4</option><option selected>8</option><option>6</option><option>12</option></select></label></div></div>
-<p><canvas id="cv" class="preview" width="413" height="531" style="width:207px"></canvas></p>
+<div class="row"><div>
+<label>Photo size<select id="psize" onchange="setSize()">
+<option value="413,531" selected>Passport — 35×45 mm</option>
+<option value="600,600">Square — 2×2 inch (visa/form)</option>
+<option value="236,295">Stamp size — 20×25 mm</option>
+<option value="350,450">Exam form — 3.5×4.5 cm</option></select></label>
+<label>Zoom<input type="range" id="zoom" min="100" max="350" value="100"></label>
+<label>Brightness<input type="range" id="br" min="50" max="150" value="100"></label>
+<label>Contrast<input type="range" id="ct" min="50" max="150" value="100"></label></div>
+<div>
+<label>Naam (photo ke neeche, optional)<input id="pname" placeholder="Jaise Ramesh Kumar" oninput="draw()"></label>
+<label>Date (optional)<input id="pdate" placeholder="Jaise 31/12/2026" oninput="draw()"></label>
+<label>Paper size<select id="paper"><option value="4x6" selected>4×6 inch Photo Paper</option>
+<option value="a4">A4 Paper</option></select></label>
+<label>Sheet me copies<select id="copies"><option>4</option><option selected>8</option>
+<option>6</option><option>12</option><option>16</option></select></label></div></div>
+<p style="text-align:center"><canvas id="cv" class="preview" width="413" height="531"
+style="width:min(260px,80vw);touch-action:none;cursor:grab"></canvas></p>
+<p style="text-align:center;color:var(--mut)">👆 Photo ko <b>ghaseetkar (drag)</b> sahi jagah rakhein. Zoom slider se bada-chhota karein.</p>
+<p style="text-align:center">
 <button class="btn" onclick="dlSingle()">Single Photo Download</button>
-<button class="btn blue" onclick="dlSheet()">Print Sheet Download (A4)</button>
-<button class="btn orange" onclick="printSheet()">Sheet Print Karein</button>
+<button class="btn blue" onclick="dlSheet()">Print Sheet Download</button>
+<button class="btn orange" onclick="printSheet()">🖨️ Sheet Print Karein</button></p>
+<p style="text-align:center"><a class="btn blue" href="background-remove.html">Pehle Background Safed/Neela Karein →</a></p>
 </div>
 <script>{DL}
 var img=null,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;draw();}});}};
-['zoom','ox','oy','br','ct'].forEach(function(id){{document.getElementById(id).oninput=draw;}});
-function draw(){{ctx.fillStyle='#f4f9ff';ctx.fillRect(0,0,413,531);
-if(!img){{ctx.fillStyle='#5b6b82';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
-ctx.fillText('📸 Photo yahan',206,250);ctx.fillText('dikhegi',206,295);
-ctx.font='22px sans-serif';ctx.fillText('Upar se photo chunein',206,345);return;}}
+var ox=0,oy=0,dragging=false,lastX=0,lastY=0;
+file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;ox=0;oy=0;draw();}});}};
+['zoom','br','ct'].forEach(function(id){{document.getElementById(id).oninput=draw;}});
+function setSize(){{var p=psize.value.split(',');cv.width=+p[0];cv.height=+p[1];draw();}}
+function draw(){{var W=cv.width,H=cv.height;
+ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+if(!img){{ctx.fillStyle='#f4f9ff';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#5b6b82';ctx.font='bold '+Math.round(W/14)+'px sans-serif';ctx.textAlign='center';
+ctx.fillText('📸 Photo yahan dikhegi',W/2,H/2-10);
+ctx.font=Math.round(W/19)+'px sans-serif';
+ctx.fillText('Upar se photo chunein',W/2,H/2+34);return;}}
+var strip=(pname.value||pdate.value)?Math.round(H*0.13):0;
+ctx.save();ctx.beginPath();ctx.rect(0,0,W,H-strip);ctx.clip();
 ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
-var z=zoom.value/100,scale=Math.max(413/img.width,531/img.height)*z;
+var z=zoom.value/100,scale=Math.max(W/img.width,(H-strip)/img.height)*z;
 var w=img.width*scale,h=img.height*scale;
-ctx.drawImage(img,(413-w)/2+ +ox.value,(531-h)/2+ +oy.value,w,h);ctx.filter='none';}}
+ctx.drawImage(img,(W-w)/2+ox,((H-strip)-h)/2+oy,w,h);
+ctx.restore();ctx.filter='none';
+if(strip){{ctx.fillStyle='#fff';ctx.fillRect(0,H-strip,W,strip);
+ctx.fillStyle='#111';ctx.textAlign='center';
+ctx.font='bold '+Math.round(strip*0.42)+'px sans-serif';
+ctx.fillText(pname.value,W/2,H-strip+strip*0.48);
+ctx.font=Math.round(strip*0.36)+'px sans-serif';
+ctx.fillText(pdate.value,W/2,H-strip+strip*0.9);}}}}
+cv.addEventListener('pointerdown',function(e){{dragging=true;lastX=e.clientX;lastY=e.clientY;
+cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',function(e){{if(!dragging||!img)return;
+var r=cv.getBoundingClientRect(),k=cv.width/r.width;
+ox+=(e.clientX-lastX)*k;oy+=(e.clientY-lastY)*k;
+lastX=e.clientX;lastY=e.clientY;draw();}});
+cv.addEventListener('pointerup',function(){{dragging=false;}});
 function sheetCanvas(){{var n=+copies.value;
 var is46=document.getElementById('paper').value=='4x6';
-var cols=is46?3:(n<=4?2:(n<=6?3:4)),rows=Math.ceil(n/cols);
+var pw=cv.width,ph=cv.height;
+var cols=is46?Math.max(1,Math.floor(1800/(pw+24))):(n<=4?2:(n<=6?3:4));
+var rows=Math.ceil(n/cols);
 var c=document.createElement('canvas');
-c.width=is46?1800:2480;c.height=is46?1200:3508;var x=c.getContext('2d');
-x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-var pw=is46?413:413,ph=531,gap=is46?24:40;
-var totalW=cols*pw+(cols-1)*gap,sx=Math.round((c.width-totalW)/2),sy=is46?40:120,k=0;
+c.width=is46?1800:2480;c.height=is46?1200:3508;
+if(is46&&rows*(ph+24)>1200){{c.width=1200;c.height=1800;
+cols=Math.max(1,Math.floor(1200/(pw+24)));rows=Math.ceil(n/cols);}}
+var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+var gap=24,totalW=cols*pw+(cols-1)*gap;
+var sx=Math.round((c.width-totalW)/2),sy=40,k=0;
 for(var r=0;r<rows;r++)for(var col=0;col<cols&&k<n;col++,k++){{
-x.drawImage(cv,sx+col*(pw+gap),sy+r*(ph+gap));x.strokeStyle='#bbb';x.strokeRect(sx+col*(pw+gap),sy+r*(ph+gap),pw,ph);}}
+x.drawImage(cv,sx+col*(pw+gap),sy+r*(ph+gap));
+x.strokeStyle='#bbb';x.strokeRect(sx+col*(pw+gap),sy+r*(ph+gap),pw,ph);}}
 return c;}}
-function dlSingle(){{if(!img){{alert('Pehle photo chunein, phir download karein.');return;}}downloadURL(cv.toDataURL('image/jpeg',0.95),'passport-photo.jpg');}}
-function dlSheet(){{if(!img){{alert('Pehle photo chunein, phir sheet banayein.');return;}}downloadURL(sheetCanvas().toDataURL('image/jpeg',0.95),'passport-sheet.jpg');}}
-function printSheet(){{if(!img){{alert('Pehle photo chunein, phir print karein.');return;}}var w=window.open('');w.document.write('<img src="'+sheetCanvas().toDataURL()+'" style="width:100%">');w.document.close();w.focus();setTimeout(function(){{w.print();}},400);}}
+function needImg(){{if(!img){{alert('Pehle photo chunein.');return false;}}return true;}}
+function dlSingle(){{if(needImg())downloadURL(cv.toDataURL('image/jpeg',0.95),'passport-photo.jpg');}}
+function dlSheet(){{if(needImg())downloadURL(sheetCanvas().toDataURL('image/jpeg',0.95),'passport-sheet.jpg');}}
+function printSheet(){{if(!needImg())return;var is46=document.getElementById('paper').value=='4x6';
+var w=window.open('');
+w.document.write('<html><head><title>Passport Sheet</title><style>@page{{size:'
++(is46?'4in 6in':'A4')+';margin:0}}body{{margin:0}}img{{width:100%;display:block}}</style></head>'
++'<body><img src="'+sheetCanvas().toDataURL('image/png')+'"></body></html>');
+w.document.close();w.focus();setTimeout(function(){{w.print();}},500);}}
 draw();
 </script>""")
 

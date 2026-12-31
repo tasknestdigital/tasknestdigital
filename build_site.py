@@ -261,7 +261,8 @@ def build():
         f"""<div class="info"><table>
         <tr><td>WhatsApp</td><td><a href="{wa('Namaste TaskNest, mujhe seva ki jankari chahiye.')}" target="_blank" style="color:var(--blue);font-weight:800">{CONFIG['wa_display']}</a></td></tr>
         <tr><td>Email</td><td>{CONFIG['email']}</td></tr>
-        <tr><td>Samay</td><td>Subah 9 baje – Raat 9 baje (sabhi din)</td></tr></table>
+        <tr><td>Samay</td><td>Subah 9 baje – Raat 9 baje (sabhi din)</td></tr>
+        <tr><td>Seva ka tarika</td><td><b>Sirf Online</b> — hamari koi physical dukaan nahi hai. Saara kaam WhatsApp/email se ghar baithe hota hai.</td></tr></table>
         <div class="warn" style="margin-top:16px">⚠️ Aadhaar/PAN copy, bank detail, password ya OTP pehle message me na bhejein.</div></div>
         <h2 style="margin-top:34px">Enquiry form</h2>{order_form()}""")
     out["partner.html"] = simple("Cyber Cafe Partner Banein", "Aap customer lein, back-end kaam hum karein.",
