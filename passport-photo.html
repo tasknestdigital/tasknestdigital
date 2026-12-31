@@ -72,11 +72,12 @@ a{text-decoration:none;color:inherit}
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
 <label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
-<div class="row"><div><label>Zoom<input type="range" id="zoom" min="50" max="300" value="100"></label>
+<div class="row"><div><label>Zoom (photo frame me poori bharegi)<input type="range" id="zoom" min="100" max="300" value="100"></label>
 <label>Left / Right<input type="range" id="ox" min="-200" max="200" value="0"></label>
 <label>Up / Down<input type="range" id="oy" min="-200" max="200" value="0"></label></div>
 <div><label>Brightness<input type="range" id="br" min="50" max="150" value="100"></label>
 <label>Contrast<input type="range" id="ct" min="50" max="150" value="100"></label>
+<label>Paper size<select id="paper"><option value="a4" selected>A4 Paper</option><option value="4x6">4×6 inch Photo Paper</option></select></label>
 <label>Sheet me copies<select id="copies"><option>4</option><option selected>8</option><option>6</option><option>12</option></select></label></div></div>
 <p><canvas id="cv" class="preview" width="413" height="531" style="width:207px"></canvas></p>
 <button class="btn" onclick="dlSingle()">Single Photo Download</button>
@@ -110,9 +111,14 @@ ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
 var z=zoom.value/100,scale=Math.max(413/img.width,531/img.height)*z;
 var w=img.width*scale,h=img.height*scale;
 ctx.drawImage(img,(413-w)/2+ +ox.value,(531-h)/2+ +oy.value,w,h);ctx.filter='none';}
-function sheetCanvas(){var n=+copies.value,cols=n<=4?2:(n<=6?3:4),rows=Math.ceil(n/cols);
-var c=document.createElement('canvas');c.width=2480;c.height=3508;var x=c.getContext('2d');
-x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);var pw=413,ph=531,gap=40,sx=120,sy=120,k=0;
+function sheetCanvas(){var n=+copies.value;
+var is46=document.getElementById('paper').value=='4x6';
+var cols=is46?3:(n<=4?2:(n<=6?3:4)),rows=Math.ceil(n/cols);
+var c=document.createElement('canvas');
+c.width=is46?1800:2480;c.height=is46?1200:3508;var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+var pw=is46?413:413,ph=531,gap=is46?24:40;
+var totalW=cols*pw+(cols-1)*gap,sx=Math.round((c.width-totalW)/2),sy=is46?40:120,k=0;
 for(var r=0;r<rows;r++)for(var col=0;col<cols&&k<n;col++,k++){
 x.drawImage(cv,sx+col*(pw+gap),sy+r*(ph+gap));x.strokeStyle='#bbb';x.strokeRect(sx+col*(pw+gap),sy+r*(ph+gap),pw,ph);}
 return c;}
