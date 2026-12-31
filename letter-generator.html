@@ -41,7 +41,7 @@ a{text-decoration:none;color:inherit}
 .warn{background:#fff7e8;border:1px solid #ffd9a3;color:#7a4a00;padding:14px 16px;border-radius:12px;line-height:1.55}
 .info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 34px #0b4f9c12}
 .info table{width:100%;border-collapse:collapse}.info td{padding:9px 10px;border-bottom:1px solid var(--line)}
-.preview{max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+.preview{max-width:100%;max-height:78vh;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px #0b4f9c0d;transition:.15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0b4f9c1f;border-color:#bcd8fb}
@@ -59,8 +59,8 @@ a{text-decoration:none;color:inherit}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
 .row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
 @keyframes pulseGlow{0%,100%{box-shadow:0 5px 16px #078a4b33}50%{box-shadow:0 5px 26px #078a4b66}}

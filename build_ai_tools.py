@@ -98,7 +98,13 @@ async function runAI(){{if(!origFile){{alert('Pehle photo chunein');return;}}
 out.style.display='block';
 out.textContent='✨ AI shuru ho raha hai… pehli baar model download hoga, 1-2 minute lag sakte hain.';
 runBtn.disabled=true;
-try{{await runImgly();showResult();}}
+try{{if(img&&(img.width>1600||img.height>1600)){{
+var sc2=Math.min(1600/img.width,1600/img.height);
+var cc=document.createElement('canvas');
+cc.width=Math.round(img.width*sc2);cc.height=Math.round(img.height*sc2);
+cc.getContext('2d').drawImage(img,0,0,cc.width,cc.height);
+origFile=await new Promise(function(r){{cc.toBlob(r,'image/jpeg',0.92);}});}}
+await runImgly();showResult();}}
 catch(e){{console.error(e);
 try{{await runFallback();showResult();}}
 catch(e2){{console.error(e2);
@@ -135,47 +141,15 @@ PAGES["auto-id-crop.html"] = page("Auto ID Card Crop — Card Apne Aap Crop",
 var img=null;
 file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;process();}});}};
 function process(){{if(!img)return;
-var sw=400,sh=Math.round(img.height*sw/img.width);
-var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
-var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
-var d=sx.getImageData(0,0,sw,sh).data;
-// grayscale + Otsu threshold (kagaz/card ujla hota hai, pichhla hissa gehra)
-var gray=new Float32Array(sw*sh),hist=new Array(256).fill(0);
-for(var i=0;i<sw*sh;i++){{var g=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
-gray[i]=g;hist[Math.round(g)]++;}}
-var total=sw*sh,sum=0;for(var t=0;t<256;t++)sum+=t*hist[t];
-var sumB=0,wB=0,maxVar=0,thr=127;
-for(var t=0;t<256;t++){{wB+=hist[t];if(!wB)continue;var wF=total-wB;if(!wF)break;
-sumB+=t*hist[t];var mB=sumB/wB,mF=(sum-sumB)/wF;
-var v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){{maxVar=v;thr=t;}}}}
-// row/column projection: jahan ujle pixel zyada, wahi kagaz/card hai
-var rowCount=new Array(sh).fill(0),colCount=new Array(sw).fill(0);
-for(var y=0;y<sh;y++)for(var x=0;x<sw;x++)if(gray[y*sw+x]>thr){{rowCount[y]++;colCount[x]++;}}
-function bounds(counts,size,total2){{var lo=0,hi=size-1;
-while(lo<size&&counts[lo]<total2*0.25)lo++;
-while(hi>0&&counts[hi]<total2*0.25)hi--;
-return[lo,hi];}}
-var yb=bounds(rowCount,sh,sw),xb=bounds(colCount,sw,sh);
-var minX=xb[0],maxX=xb[1],minY=yb[0],maxY=yb[1];
-// agar pehchan poori photo jitni hai to purana kone-wala tareeka
-if(maxX-minX>sw*0.96&&maxY-minY>sh*0.96){{
-function px(x,y){{var i=(y*sw+x)*4;return[d[i],d[i+1],d[i+2]];}}
-var corners=[px(2,2),px(sw-3,2),px(2,sh-3),px(sw-3,sh-3)];
-var bg=[0,1,2].map(function(k){{return corners.reduce((a2,c)=>a2+c[k],0)/4;}});
-minX=sw;minY=sh;maxX=0;maxY=0;var found=false;
-for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){{var i=(y*sw+x)*4;
-var diff=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
-if(diff>90){{found=true;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}}}
-if(!found){{minX=0;minY=0;maxX=sw-1;maxY=sh-1;}}}}
-var m=+margin.value,scale=img.width/sw;
-var X=Math.max(0,(minX-m)*scale),Y=Math.max(0,(minY-m)*scale);
-var W=Math.min(img.width-X,(maxX-minX+2*m)*scale),H=Math.min(img.height-Y,(maxY-minY+2*m)*scale);
-var cv=document.getElementById('cv');cv.width=Math.round(W);cv.height=Math.round(H);
+var cropped=deskewCrop(img,+margin.value);
+var cv=document.getElementById('cv');cv.width=cropped.width;cv.height=cropped.height;
 var ctx=cv.getContext('2d');
 ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
-ctx.drawImage(img,X,Y,W,H,0,0,cv.width,cv.height);ctx.filter='none';
+ctx.drawImage(cropped,0,0);ctx.filter='none';
 out.style.display='block';
-out.textContent='✅ Crop ho gaya: '+cv.width+'×'+cv.height+' px. Margin slider se kinara theek kar sakte hain.';
+out.textContent='✅ Crop ho gaya: '+cv.width+'×'+cv.height+' px'
++(cropped.dataset.angle&&+cropped.dataset.angle?' (tedha card seedha bhi kar diya)':'')
++'. Margin slider se kinara theek kar sakte hain.';
 dl.style.display='inline-block';}}
 function dlFile(){{downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'id-card-crop.jpg');}}
 </script>""")
@@ -261,7 +235,10 @@ var res=await worker.recognize(clean);
 await worker.terminate();
 text.value=cleanupText(layoutMode.value=='doc'?layoutText(res.data):res.data.text.trim());
 docPrev.textContent=text.value;
-out.textContent='✅ Text nikal gaya, layout ke saath. Galti ho to box me theek karein — preview apne aap badlega.';
+var conf=Math.round(res.data.confidence||0);
+out.textContent=conf<55
+?'⚠️ Text nikal to gaya lekin photo dhundhli/andheri hai, isliye galtiyaan zyada ho sakti hain. Ho sake to roshni me seedhi saaf photo lekar dobara try karein.'
+:'✅ Text nikal gaya, layout ke saath. Galti ho to box me theek karein — preview apne aap badlega.';
 }}catch(e){{console.error(e);
 out.textContent='OCR nahi ho paya. Internet check karke dobara try karein.';}}
 runBtn.disabled=false;}}

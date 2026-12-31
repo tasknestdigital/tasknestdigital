@@ -41,7 +41,7 @@ a{text-decoration:none;color:inherit}
 .warn{background:#fff7e8;border:1px solid #ffd9a3;color:#7a4a00;padding:14px 16px;border-radius:12px;line-height:1.55}
 .info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 34px #0b4f9c12}
 .info table{width:100%;border-collapse:collapse}.info td{padding:9px 10px;border-bottom:1px solid var(--line)}
-.preview{max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+.preview{max-width:100%;max-height:78vh;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px #0b4f9c0d;transition:.15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0b4f9c1f;border-color:#bcd8fb}
@@ -59,8 +59,8 @@ a{text-decoration:none;color:inherit}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
 .row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
 @keyframes pulseGlow{0%,100%{box-shadow:0 5px 16px #078a4b33}50%{box-shadow:0 5px 26px #078a4b66}}
@@ -112,6 +112,60 @@ if(window.heic2any){convert();return;}
 var sc=document.createElement('script');
 sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
 sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+
+function deskewCrop(img,margin){
+margin=(margin===undefined?6:margin);
+// chhoti copy par card ka jhukav (angle) pehchanein
+var sw=320,sh=Math.round(img.height*sw/img.width);
+var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+var d=sx.getImageData(0,0,sw,sh).data;
+var gray=new Float32Array(sw*sh),hist=new Array(256).fill(0);
+for(var i=0;i<sw*sh;i++){var g=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+gray[i]=g;hist[Math.round(g)]++;}
+var total=sw*sh,sum=0;for(var t=0;t<256;t++)sum+=t*hist[t];
+var sumB=0,wB=0,maxVar=0,thr=127;
+for(var t=0;t<256;t++){wB+=hist[t];if(!wB)continue;var wF=total-wB;if(!wF)break;
+sumB+=t*hist[t];var mB=sumB/wB,mF=(sum-sumB)/wF;
+var v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){maxVar=v;thr=t;}}
+// har angle par ujle hisse ki kataar (row) kitni saaf banti hai, wahi sahi jhukav
+var bestAngle=0,bestScore=-1;
+for(var deg=-24;deg<=24;deg+=2){
+var rad=deg*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
+var rows={};
+for(var y=0;y<sh;y+=2)for(var x=0;x<sw;x+=2){
+if(gray[y*sw+x]>thr){var ry=Math.round(-x*sin+y*cos);rows[ry]=(rows[ry]||0)+1;}}
+var score=0;for(var k in rows)score+=rows[k]*rows[k];
+if(score>bestScore){bestScore=score;bestAngle=deg;}}
+// poori photo ko sahi angle par ghumayein
+var rad=bestAngle*Math.PI/180;
+var rw=Math.round(Math.abs(img.width*Math.cos(rad))+Math.abs(img.height*Math.sin(rad)));
+var rh=Math.round(Math.abs(img.width*Math.sin(rad))+Math.abs(img.height*Math.cos(rad)));
+var rc=document.createElement('canvas');rc.width=rw;rc.height=rh;
+var rx=rc.getContext('2d');rx.fillStyle='#888';rx.fillRect(0,0,rw,rh);
+rx.translate(rw/2,rh/2);rx.rotate(rad);rx.drawImage(img,-img.width/2,-img.height/2);
+// ghumi photo me card/kagaz ka hissa dhoondhein
+var sw2=400,sh2=Math.round(rh*sw2/rw);
+var sc2=document.createElement('canvas');sc2.width=sw2;sc2.height=sh2;
+var sx2=sc2.getContext('2d');sx2.drawImage(rc,0,0,sw2,sh2);
+var d2=sx2.getImageData(0,0,sw2,sh2).data;
+var rowCount=new Array(sh2).fill(0),colCount=new Array(sw2).fill(0);
+for(var y=0;y<sh2;y++)for(var x=0;x<sw2;x++){
+var i=(y*sw2+x)*4,g=0.299*d2[i]+0.587*d2[i+1]+0.114*d2[i+2];
+if(g>thr){rowCount[y]++;colCount[x]++;}}
+function bounds(counts,size,total2){var lo=0,hi=size-1;
+while(lo<size&&counts[lo]<total2*0.22)lo++;
+while(hi>0&&counts[hi]<total2*0.22)hi--;return[lo,hi];}
+var yb=bounds(rowCount,sh2,sw2),xb=bounds(colCount,sw2,sh2);
+var scale=rw/sw2,m=margin;
+var X=Math.max(0,(xb[0]-m)*scale),Y=Math.max(0,(yb[0]-m)*scale);
+var W=Math.min(rw-X,(xb[1]-xb[0]+2*m)*scale);
+var H=Math.min(rh-Y,(yb[1]-yb[0]+2*m)*scale);
+var c=document.createElement('canvas');c.width=Math.max(10,Math.round(W));
+c.height=Math.max(10,Math.round(H));
+var ctx=c.getContext('2d');ctx.filter='brightness(105%) contrast(110%)';
+ctx.drawImage(rc,X,Y,W,H,0,0,c.width,c.height);ctx.filter='none';
+c.dataset.angle=bestAngle;return c;}
 function loadImg(file,cb){
 function show(blob){
 if(window.createImageBitmap){createImageBitmap(blob,{imageOrientation:'from-image'})
