@@ -103,7 +103,7 @@ html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
 .appfoot{border-top:1px solid var(--line);background:#fff;padding:20px 30px;color:var(--mut);font-size:13px;line-height:1.6}
 .appfoot a{color:var(--blue);font-weight:600}
 @media(max-width:900px){.topbar{flex-wrap:wrap;padding:10px 14px;gap:8px}.topbar nav{margin-left:auto}.topbar nav a{display:none}.topbar nav a:first-child,.topbar nav a.wa{display:inline-block;padding:9px 13px;font-size:13.5px}.toolbox{padding:18px 14px}.btn{width:100%;text-align:center;margin:5px 0}.shell{flex-direction:column}
-.sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}
 .sidebar h4{display:none}.side-link{white-space:nowrap;padding:7px 12px 7px 7px;border:1px solid var(--line)}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
 .row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}

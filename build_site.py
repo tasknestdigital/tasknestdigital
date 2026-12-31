@@ -47,7 +47,7 @@ CSS = """
 :root{--blue:#0b4f9c;--sky:#e8f3ff;--green:#078a4b;--orange:#ff7a1a;--ink:#17233b;--mut:#5c6b82;--line:#dbe6f3;--bg:#f7faff}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}.nav{display:flex;align-items:center;gap:18px;padding:14px 18px}
 .logo{font-size:24px;font-weight:900;color:var(--blue)}.logo span{color:var(--orange)}nav{margin-left:auto;display:flex;gap:16px;font-weight:650;color:var(--mut);flex-wrap:wrap}
 .btn{display:inline-block;background:var(--green);color:#fff!important;padding:11px 18px;border-radius:999px;font-weight:800;border:0;cursor:pointer}.btn.blue{background:var(--blue)}.btn.orange{background:var(--orange)}
 .hero{background:linear-gradient(135deg,#073b78,#0b6ed1 55%,#0aa06e);color:#fff;padding:56px 0 48px}.hero h1{font-size:clamp(32px,5.5vw,56px);line-height:1.08;margin:10px 0}.hero p{font-size:18px;max-width:780px;color:#e6f2ff;line-height:1.6}
@@ -78,7 +78,7 @@ canvas.preview{max-width:100%;border:1px solid var(--line);border-radius:12px;ba
 .stats{grid-template-columns:1fr 1fr}.stat b{font-size:19px}
 .search{flex-direction:column}.search .btn{text-align:center}
 .float{right:12px;bottom:12px;padding:11px 16px;font-size:14px}
-body{padding-bottom:76px}
+body{padding-bottom:76px}.nav .btn{margin-left:auto}
 .mobilenav{display:flex!important}}
 .mobilenav{display:none;gap:8px;padding:10px 16px;background:#0a2547;position:sticky;top:0;z-index:40}
 .mobilenav a{flex:1;text-align:center;color:#fff;font-weight:700;font-size:13.5px;
