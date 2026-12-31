@@ -16,46 +16,56 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <option value="#ffffff">Safed (White)</option><option value="#3b82f6">Neela (Blue)</option>
 <option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
 <option value="transparent">Transparent (PNG)</option></select></label></div>
-<div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div>
-<div><label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
+<div><label>Quality<select id="model">
+<option value="isnet_fp16" selected>Best Quality (recommended)</option>
+<option value="isnet_quint8">Fast (halka model)</option>
+<option value="isnet">Sabse Best (bada model, slow)</option></select></label></div>
+<div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
+<label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label>
 <p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
 <div class="out" id="out" style="display:none"></div>
 <p><canvas id="cv" class="preview"></canvas></p>
 <button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
 <a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
-<p style="color:var(--mut)">Pehli baar AI model load hone me kuch second lagenge. Uske baad bina internet bhi chalega (browser cache se). Photo kisi server par nahi jaati.</p>
+<p style="color:var(--mut)">Pehli baar AI model download hoga (kuch MB), isliye 1-2 minute lag sakte hain. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
-<script>{DL}
-var img=null,personCanvas=null;
-file.onchange=function(){{if(file.files[0])loadImg(file.files[0],function(i){{img=i;personCanvas=null;
-var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;cv.getContext('2d').drawImage(i,0,0);}});}};
-async function runAI(){{if(!img){{alert('Pehle photo chunein');return;}}
-out.style.display='block';out.textContent='✨ AI background hata raha hai… pehli baar thoda samay lagega.';
+<script type="module">
+import removeBackground from "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
+var img=null,personCanvas=null,origFile=null;
+var file=document.getElementById('file'),out=document.getElementById('out'),
+runBtn=document.getElementById('runBtn'),dl=document.getElementById('dl');
+function downloadURL(url,name){{var a=document.createElement('a');a.href=url;a.download=name;a.click();}}
+file.onchange=function(){{if(!file.files[0])return;origFile=file.files[0];
+var i=new Image();i.onload=function(){{img=i;personCanvas=null;
+var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;
+cv.getContext('2d').drawImage(i,0,0);}};i.src=URL.createObjectURL(origFile);}};
+window.runAI=async function(){{if(!origFile){{alert('Pehle photo chunein');return;}}
+out.style.display='block';out.textContent='✨ AI model load ho raha hai… pehli baar 1-2 minute lag sakte hain, page band na karein.';
 runBtn.disabled=true;
 try{{
-var seg=new SelfieSegmentation({{locateFile:function(f){{return 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f;}}}});
-seg.setOptions({{modelSelection:1}});
-await new Promise(function(resolve,reject){{
-seg.onResults(function(res){{
-var c=document.createElement('canvas');c.width=img.width;c.height=img.height;
-var x=c.getContext('2d');
-x.drawImage(res.segmentationMask,0,0,c.width,c.height);
-x.globalCompositeOperation='source-in';x.drawImage(img,0,0);
-personCanvas=c;resolve();}});
-seg.send({{image:img}}).catch(reject);}});
-out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
-dl.style.display='inline-block';redraw();
-}}catch(e){{out.textContent='AI load nahi ho paya. Internet check karke dobara try karein.';}}
-runBtn.disabled=false;}}
-function redraw(){{if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
+var blob=await removeBackground(origFile,{{
+model:document.getElementById('model').value,
+output:{{format:'image/png',quality:1}},
+progress:function(key,current,total){{
+if(total>0)out.textContent='✨ AI taiyaar ho raha hai… '+Math.round(current/total*100)+'% (pehli baar hi itna samay lagta hai)';}}}});
+var url=URL.createObjectURL(blob);
+await new Promise(function(res){{var i=new Image();i.onload=function(){{
+var c=document.createElement('canvas');c.width=i.width;c.height=i.height;
+c.getContext('2d').drawImage(i,0,0);personCanvas=c;res();}};i.src=url;}});
+out.textContent='✅ Background hat gaya — kinare saaf ke saath! Rang chunein aur download karein.';
+dl.style.display='inline-block';window.redraw();
+}}catch(e){{console.error(e);
+out.textContent='AI load nahi ho paya. Internet check karke dobara try karein, ya Quality me Fast chunein.';}}
+runBtn.disabled=false;}};
+window.redraw=function(){{if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
 cv.width=personCanvas.width;cv.height=personCanvas.height;
-if(bg.value!='transparent'){{x.fillStyle=bg.value;x.fillRect(0,0,cv.width,cv.height);}}
-x.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
-x.drawImage(personCanvas,0,0);x.filter='none';}}
-function dlFile(){{var png=bg.value=='transparent';
-downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.95),
-png?'photo-transparent.png':'photo-background.jpg');}}
+var bg=document.getElementById('bg').value;
+if(bg!='transparent'){{x.fillStyle=bg;x.fillRect(0,0,cv.width,cv.height);}}
+x.filter='brightness('+document.getElementById('br').value+'%) contrast('+document.getElementById('ct').value+'%)';
+x.drawImage(personCanvas,0,0);x.filter='none';}};
+window.dlFile=function(){{var png=document.getElementById('bg').value=='transparent';
+downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.97),
+png?'photo-transparent.png':'photo-background.jpg');}};
 </script>""")
 
 # ---------- Auto ID Crop ----------
