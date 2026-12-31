@@ -102,8 +102,8 @@ html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .appfoot{border-top:1px solid var(--line);background:#fff;padding:20px 30px;color:var(--mut);font-size:13px;line-height:1.6}
 .appfoot a{color:var(--blue);font-weight:600}
-@media(max-width:900px){.topbar{flex-wrap:wrap;padding:10px 14px;gap:8px}.topbar nav{margin-left:0}.topbar nav a{padding:7px 9px;font-size:13px}.toolbox{padding:18px 14px}.btn{width:100%;text-align:center;margin:5px 0}.shell{flex-direction:column}
-.sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px}
+@media(max-width:900px){.topbar{flex-wrap:wrap;padding:10px 14px;gap:8px}.topbar nav{margin-left:auto}.topbar nav a{display:none}.topbar nav a:first-child,.topbar nav a.wa{display:inline-block;padding:9px 13px;font-size:13.5px}.toolbox{padding:18px 14px}.btn{width:100%;text-align:center;margin:5px 0}.shell{flex-direction:column}
+.sidebar{width:100%;flex:none;position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .sidebar h4{display:none}.side-link{white-space:nowrap;padding:7px 12px 7px 7px;border:1px solid var(--line)}
 .main{padding:20px 16px 50px}.main h1{font-size:24px}
 .row,.row3{grid-template-columns:1fr}.topbar .tag{display:none}}
@@ -261,7 +261,7 @@ def hub():
     cards = "".join(
         f'<div class="tcard" data-cat="{t[4]}" data-text="{(t[1]+" "+t[3]).lower()}"><a class="card" href="{t[0]}.html"><div class="icon">{t[2]}</div><h3>{t[1]}</h3><p>{t[3]}</p><p style="color:var(--blue);font-weight:800">Tool kholein →</p></a></div>' for t in TOOLS)
     body = f"""
-<div class="search" style="margin:0 0 22px;box-shadow:0 8px 24px #0b4f9c14"><input id="q" placeholder="Tool search karein… jaise passport, pdf, merge" oninput="filterCards()"></div>
+<div class="search" style="margin:0 0 22px;box-shadow:0 8px 24px #0b4f9c14"><input id="q" placeholder="Tool search karein… passport, pdf" oninput="filterCards()"></div>
 <div class="cats">{chips}</div><div class="grid">{cards}</div>
 <div class="warn" id="none" style="display:none;margin-top:18px">😕 Is naam ka koi tool nahi mila. Doosra shabd try karein — jaise <b>photo</b>, <b>pdf</b>, <b>card</b>, <b>bill</b>.</div>
 <div class="warn" style="margin-top:24px">🔒 <b>Privacy:</b> Saare tools aapke browser me chalte hain. Customer ki photo/PDF kisi server par upload nahi hoti, isliye Aadhaar/PAN jaise document bhi surakshit tareeke se print layout me lagaye ja sakte hain.</div>

@@ -74,7 +74,15 @@ canvas.preview{max-width:100%;border:1px solid var(--line);border-radius:12px;ba
 @media(max-width:860px){.row,.row3{grid-template-columns:1fr}}
 @media print{header,footer,.float,.noprint{display:none!important}body{background:#fff}section{padding:0}}
 .float{position:fixed;right:18px;bottom:18px;box-shadow:0 12px 30px #0003;z-index:20}
-@media(max-width:860px){nav{display:none}.grid,.steps,.stats,.formbox,.fgrid{grid-template-columns:1fr}.search{flex-direction:column}}
+@media(max-width:860px){nav{display:none}.grid,.steps,.formbox,.fgrid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}.stat b{font-size:19px}
+.search{flex-direction:column}.search .btn{text-align:center}
+.float{right:12px;bottom:12px;padding:11px 16px;font-size:14px}
+body{padding-bottom:76px}
+.mobilenav{display:flex!important}}
+.mobilenav{display:none;gap:8px;padding:10px 16px;background:#0a2547;position:sticky;top:0;z-index:40}
+.mobilenav a{flex:1;text-align:center;color:#fff;font-weight:700;font-size:13.5px;
+padding:10px 4px;border-radius:10px;background:#ffffff1c}
 """
 
 def wa(text):
@@ -84,7 +92,8 @@ def wa(text):
 def header():
     return f"""<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
 <nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<a class="btn" target="_blank" href="{wa('Namaste TaskNest, mujhe seva ki jankari chahiye.')}">WhatsApp</a></div></header>"""
+<a class="btn" target="_blank" href="{wa('Namaste TaskNest, mujhe seva ki jankari chahiye.')}">WhatsApp</a></div></header>
+<div class="mobilenav"><a href="tools.html">🛠️ Tools</a><a href="services.html">Services</a><a href="partner.html">Partner</a><a href="contact.html">Contact</a></div>"""
 
 def footer():
     cat_links = "".join(f'<a href="category-{CAT_SLUG[c]}.html">{c}</a><br>' for c in CATS)
@@ -174,7 +183,7 @@ def home():
 <h1>Sarkari form, certificate, card aur online kaam — sab ek jagah.</h1>
 <p>PAN Card, Voter ID, Ayushman Card, Ration Card, Jati–Niwas–Aay, Exam Form, Scholarship, IGNOU, Ticket, Bill Payment aur Excel kaam ke liye asaan online enquiry karein.</p>
 <p><a class="btn orange" href="tools.html" style="font-size:17px;padding:14px 24px">🛠️ Cyber Cafe Tools Kholein — Photo, PDF, Print Sab Free</a></p>
-<div class="search"><input id="q" placeholder="Service search karein… jaise PAN, Ayushman, IGNOU" oninput="filterCards()"><a class="btn orange" href="#services">Search</a></div>
+<div class="search"><input id="q" placeholder="Service search karein… PAN, IGNOU" oninput="filterCards()"><a class="btn orange" href="#services">Search</a></div>
 <div class="stats"><div class="stat"><b>{len(SERVICES)}+</b>Services</div><div class="stat"><b>1</b>Website</div><div class="stat"><b>WhatsApp</b>Order Support</div><div class="stat"><b>Safe</b>OTP Kabhi Nahi</div></div>
 </div></div>
 <section id="services"><div class="wrap"><h2>Apni seva chunein</h2>

@@ -29,4 +29,12 @@ canvas.preview{max-width:100%;border:1px solid var(--line);border-radius:12px;ba
 @media(max-width:860px){.row,.row3{grid-template-columns:1fr}}
 @media print{header,footer,.float,.noprint{display:none!important}body{background:#fff}section{padding:0}}
 .float{position:fixed;right:18px;bottom:18px;box-shadow:0 12px 30px #0003;z-index:20}
-@media(max-width:860px){nav{display:none}.grid,.steps,.stats,.formbox,.fgrid{grid-template-columns:1fr}.search{flex-direction:column}}
+@media(max-width:860px){nav{display:none}.grid,.steps,.formbox,.fgrid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}.stat b{font-size:19px}
+.search{flex-direction:column}.search .btn{text-align:center}
+.float{right:12px;bottom:12px;padding:11px 16px;font-size:14px}
+body{padding-bottom:76px}
+.mobilenav{display:flex!important}}
+.mobilenav{display:none;gap:8px;padding:10px 16px;background:#0a2547;position:sticky;top:0;z-index:40}
+.mobilenav a{flex:1;text-align:center;color:#fff;font-weight:700;font-size:13.5px;
+padding:10px 4px;border-radius:10px;background:#ffffff1c}
