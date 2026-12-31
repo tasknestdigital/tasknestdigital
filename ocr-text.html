@@ -142,10 +142,10 @@ sumB+=t*hist[t];var mB=sumB/wB,mF=(sum-sumB)/wF;
 var v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){maxVar=v;thr=t;}}
 // har angle par ujle hisse ki kataar (row) kitni saaf banti hai, wahi sahi jhukav
 var bestAngle=0,bestScore=-1;
-for(var deg=-24;deg<=24;deg+=2){
+for(var deg=-24;deg<=24;deg+=1){
 var rad=deg*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
 var rows={};
-for(var y=0;y<sh;y+=2)for(var x=0;x<sw;x+=2){
+for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){
 if(gray[y*sw+x]>thr){var ry=Math.round(-x*sin+y*cos);rows[ry]=(rows[ry]||0)+1;}}
 var score=0;for(var k in rows)score+=rows[k]*rows[k];
 if(score>bestScore){bestScore=score;bestAngle=deg;}}
@@ -155,7 +155,7 @@ var rw=Math.round(Math.abs(img.width*Math.cos(rad))+Math.abs(img.height*Math.sin
 var rh=Math.round(Math.abs(img.width*Math.sin(rad))+Math.abs(img.height*Math.cos(rad)));
 var rc=document.createElement('canvas');rc.width=rw;rc.height=rh;
 var rx=rc.getContext('2d');rx.fillStyle='#888';rx.fillRect(0,0,rw,rh);
-rx.translate(rw/2,rh/2);rx.rotate(rad);rx.drawImage(img,-img.width/2,-img.height/2);
+rx.translate(rw/2,rh/2);rx.rotate(-rad);rx.drawImage(img,-img.width/2,-img.height/2);
 // ghumi photo me card/kagaz ka hissa dhoondhein
 var sw2=400,sh2=Math.round(rh*sw2/rw);
 var sc2=document.createElement('canvas');sc2.width=sw2;sc2.height=sh2;
