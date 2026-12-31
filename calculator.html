@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age / EMI / GST Calculator — Free Online Tool | TaskNest</title><meta name="description" content="Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Age / EMI / GST Calculator</h1><p>Form ke liye sahi umar, loan EMI, GST aur percentage — sab ganana ek jagah.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox"><h3>Umar (Age) Calculator</h3>
+<div class="row"><div><label>Janm tithi<input type="date" id="dob"></label></div>
+<div><label>Kis date tak<input type="date" id="till"></label></div></div>
+<p><button class="btn" onclick="age()">Umar Nikalein</button></p><div class="out" id="ageOut" style="display:none"></div>
+<hr><h3>Loan EMI Calculator</h3>
+<div class="row3"><div><label>Loan rakam (₹)<input type="number" id="amt" value="100000"></label></div>
+<div><label>Byaj dar (% saal)<input type="number" id="rate" value="12" step="0.1"></label></div>
+<div><label>Samay (mahine)<input type="number" id="months" value="24"></label></div></div>
+<p><button class="btn blue" onclick="emi()">EMI Nikalein</button></p><div class="out" id="emiOut" style="display:none"></div>
+<hr><h3>GST Calculator</h3>
+<div class="row3"><div><label>Rakam (₹)<input type="number" id="gamt" value="1000"></label></div>
+<div><label>GST %<input type="number" id="gpct" value="18"></label></div>
+<div><label>Tarika<select id="gtype"><option value="add">GST jodein</option><option value="remove">GST hatayein (kul rakam se)</option></select></label></div></div>
+<p><button class="btn orange" onclick="gst()">GST Nikalein</button></p><div class="out" id="gstOut" style="display:none"></div>
+</div>
+<script>
+till.value=new Date().toISOString().slice(0,10);
+function age(){if(!dob.value){alert('Janm tithi chunein');return;}
+var d=new Date(dob.value),t=new Date(till.value),y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),day=t.getDate()-d.getDate();
+if(day<0){m--;day+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+ageOut.style.display='block';ageOut.textContent='Umar: '+y+' saal, '+m+' mahine, '+day+' din';}
+function emi(){var P=+amt.value,r=+rate.value/1200,n=+months.value;
+var e=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+emiOut.style.display='block';
+emiOut.innerHTML='Mahine ki EMI: ₹'+Math.round(e).toLocaleString('en-IN')+'<br>Kul bhugtan: ₹'+Math.round(e*n).toLocaleString('en-IN')+'<br>Kul byaj: ₹'+Math.round(e*n-P).toLocaleString('en-IN');}
+function gst(){var a=+gamt.value,p=+gpct.value,base,tax,total;
+if(gtype.value=='add'){base=a;tax=a*p/100;total=a+tax;}
+else{total=a;base=a*100/(100+p);tax=total-base;}
+gstOut.style.display='block';
+gstOut.innerHTML='Asli rakam: ₹'+base.toFixed(2)+'<br>GST: ₹'+tax.toFixed(2)+'<br>Kul: ₹'+total.toFixed(2);}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

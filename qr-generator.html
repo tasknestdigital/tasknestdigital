@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code Generator — Free Online Tool | TaskNest</title><meta name="description" content="UPI payment, website, WhatsApp number ya kisi bhi text ka QR code banayein aur print karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>QR Code Generator</h1><p>UPI payment, website, WhatsApp number ya kisi bhi text ka QR code banayein aur print karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>QR me kya hoga?<select id="kind" onchange="hint()">
+<option value="upi">UPI Payment</option><option value="wa">WhatsApp Number</option>
+<option value="url">Website Link</option><option value="text">Koi Text</option></select></label>
+<label id="lbl">UPI ID (jaise naam@okhdfcbank)<input id="val" placeholder="naam@upi"></label>
+<label>Naam (UPI ke liye, optional)<input id="pname" placeholder="Dukaan ka naam"></label>
+<p><button class="btn" onclick="make()">QR Banayein</button>
+<button class="btn blue" id="dl" style="display:none">Download Karein</button>
+<button class="btn orange" id="pr" style="display:none" onclick="window.print()">Print Karein</button></p>
+<div id="qr" style="text-align:center;padding:16px"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+function hint(){lbl.firstChild.textContent={upi:'UPI ID (jaise naam@okhdfcbank)',wa:'WhatsApp number (10 digit)',url:'Website link',text:'Text likhein'}[kind.value];}
+function make(){var v=val.value.trim();if(!v){alert('Pehle detail bharein');return;}
+var data=v;
+if(kind.value=='upi')data='upi://pay?pa='+encodeURIComponent(v)+(pname.value?'&pn='+encodeURIComponent(pname.value):'')+'&cu=INR';
+if(kind.value=='wa')data='https://wa.me/91'+v.replace(/\D/g,'').slice(-10);
+qr.innerHTML='';new QRCode(qr,{text:data,width:320,height:320});
+dl.style.display='inline-block';pr.style.display='inline-block';}
+dl.onclick=function(){var img=qr.querySelector('img'),c=qr.querySelector('canvas');
+downloadURL(img?img.src:c.toDataURL(),'qr-code.png');};
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

@@ -64,6 +64,15 @@ section{padding:48px 0}h2{font-size:32px;margin:0 0 8px}.sub{color:var(--mut);ma
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;line-height:1.6}summary{font-weight:850;cursor:pointer}
 .crumb{color:var(--mut);font-size:14px;margin-bottom:10px}.crumb a{color:var(--blue);font-weight:700}
 footer{background:#0b203d;color:#dbeafe;padding:40px 0;line-height:1.8}footer a{color:#fff;font-weight:650}.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:22px}
+.toolbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;line-height:1.6}
+.toolbox label{font-weight:750;display:block;margin:12px 0 4px}
+.toolbox input,.toolbox select,.toolbox textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.toolbox input[type=range]{padding:0}.toolbox input[type=file]{background:var(--sky)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+canvas.preview{max-width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.out{background:var(--sky);border-radius:14px;padding:16px;font-weight:700;line-height:1.7;margin-top:14px}
+@media(max-width:860px){.row,.row3{grid-template-columns:1fr}}
+@media print{header,footer,.float,.noprint{display:none!important}body{background:#fff}section{padding:0}}
 .float{position:fixed;right:18px;bottom:18px;box-shadow:0 12px 30px #0003;z-index:20}
 @media(max-width:860px){nav{display:none}.grid,.steps,.stats,.formbox,.fgrid{grid-template-columns:1fr}.search{flex-direction:column}}
 """
@@ -74,7 +83,7 @@ def wa(text):
 
 def header():
     return f"""<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
-<nav><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 <a class="btn" target="_blank" href="{wa('Namaste TaskNest, mujhe seva ki jankari chahiye.')}">WhatsApp</a></div></header>"""
 
 def footer():
@@ -164,6 +173,7 @@ def home():
 <div class="hero"><div class="wrap"><span class="badge">🇮🇳 Sabhi CSC / Online Seva — Ek Hi Website Par</span>
 <h1>Sarkari form, certificate, card aur online kaam — sab ek jagah.</h1>
 <p>PAN Card, Voter ID, Ayushman Card, Ration Card, Jati–Niwas–Aay, Exam Form, Scholarship, IGNOU, Ticket, Bill Payment aur Excel kaam ke liye asaan online enquiry karein.</p>
+<p><a class="btn orange" href="tools.html" style="font-size:17px;padding:14px 24px">🛠️ Cyber Cafe Tools Kholein — Photo, PDF, Print Sab Free</a></p>
 <div class="search"><input id="q" placeholder="Service search karein… jaise PAN, Ayushman, IGNOU" oninput="filterCards()"><a class="btn orange" href="#services">Search</a></div>
 <div class="stats"><div class="stat"><b>{len(SERVICES)}+</b>Services</div><div class="stat"><b>1</b>Website</div><div class="stat"><b>WhatsApp</b>Order Support</div><div class="stat"><b>Safe</b>OTP Kabhi Nahi</div></div>
 </div></div>

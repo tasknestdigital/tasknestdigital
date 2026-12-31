@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Merge / Split / Rotate — Free Online Tool | TaskNest</title><meta name="description" content="Kai PDF ko ek karein, PDF se kuch page alag karein, ya saare page ghumayein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>PDF Merge / Split / Rotate</h1><p>Kai PDF ko ek karein, PDF se kuch page alag karein, ya saare page ghumayein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<h3>1. PDF Merge (jodein)</h3>
+<label>PDF files chunein (2 ya zyada)<input type="file" id="mfiles" accept="application/pdf" multiple></label>
+<p><button class="btn" onclick="mergePDF()">Merge karke Download</button></p>
+<hr><h3>2. PDF Split (page alag karein)</h3>
+<label>PDF chunein<input type="file" id="sfile" accept="application/pdf"></label>
+<label>Page number (jaise 1-3 ya 2,5,7)<input id="pages" placeholder="1-3"></label>
+<p><button class="btn blue" onclick="splitPDF()">Alag karke Download</button></p>
+<hr><h3>3. PDF Rotate (ghumayein)</h3>
+<label>PDF chunein<input type="file" id="rfile" accept="application/pdf"></label>
+<label>Angle<select id="angle"><option>90</option><option>180</option><option>270</option></select></label>
+<p><button class="btn orange" onclick="rotatePDF()">Rotate karke Download</button></p>
+<div class="out" id="out" style="display:none"></div>
+</div>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+function saveBytes(bytes,name){downloadURL(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),name);}
+function msg(t){out.style.display='block';out.textContent=t;}
+async function mergePDF(){var list=[...mfiles.files];if(list.length<2){alert('Kam se kam 2 PDF chunein');return;}
+msg('Merge ho raha hai…');var outDoc=await PDFLib.PDFDocument.create();
+for(var f of list){var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+var copied=await outDoc.copyPages(doc,doc.getPageIndices());copied.forEach(p=>outDoc.addPage(p));}
+saveBytes(await outDoc.save(),'merged.pdf');msg('Merge ho gaya — download ho gaya.');}
+async function splitPDF(){if(!sfile.files[0]){alert('PDF chunein');return;}
+var doc=await PDFLib.PDFDocument.load(await sfile.files[0].arrayBuffer()),total=doc.getPageCount(),idx=[];
+pages.value.split(',').forEach(function(part){part=part.trim();
+if(part.includes('-')){var a=part.split('-').map(Number);for(var i=a[0];i<=a[1];i++)idx.push(i-1);}
+else if(part)idx.push(+part-1);});
+idx=idx.filter(i=>i>=0&&i<total);if(!idx.length){alert('Sahi page number likhein. Kul page: '+total);return;}
+var outDoc=await PDFLib.PDFDocument.create();
+var copied=await outDoc.copyPages(doc,idx);copied.forEach(p=>outDoc.addPage(p));
+saveBytes(await outDoc.save(),'split-pages.pdf');msg(idx.length+' page alag ho gaye — download ho gaya.');}
+async function rotatePDF(){if(!rfile.files[0]){alert('PDF chunein');return;}
+var doc=await PDFLib.PDFDocument.load(await rfile.files[0].arrayBuffer());
+doc.getPages().forEach(function(p){p.setRotation(PDFLib.degrees((p.getRotation().angle+ +angle.value)%360));});
+saveBytes(await doc.save(),'rotated.pdf');msg('Rotate ho gaya — download ho gaya.');}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

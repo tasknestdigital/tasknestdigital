@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo se PDF — Free Online Tool | TaskNest</title><meta name="description" content="Kai photo ya scan ko ek PDF file me badlein — form upload aur print ke liye.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Photo se PDF</h1><p>Kai photo ya scan ko ek PDF file me badlein — form upload aur print ke liye.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Photos chunein<input type="file" id="files" accept="image/*" multiple></label>
+<label>Ek page par photo<select id="per"><option value="1">1 photo (poora A4)</option><option value="2">2 photo</option><option value="4">4 photo</option></select></label>
+<p><button class="btn" onclick="makePDF()">PDF Banayein</button></p>
+<div class="out" id="out" style="display:none"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+async function makePDF(){var list=[...files.files];if(!list.length){alert('Pehle photo chunein');return;}
+out.style.display='block';out.textContent='PDF ban raha hai…';
+var doc=new jspdf.jsPDF('p','mm','a4'),perPage=+per.value,imgs=[];
+for(var f of list){imgs.push(await new Promise(function(res){loadImg(f,res);}));}
+var slots={1:[[10,10,190,277]],2:[[10,10,190,135],[10,152,190,135]],
+4:[[10,10,92,135],[108,10,92,135],[10,152,92,135],[108,152,92,135]]}[perPage];
+imgs.forEach(function(im,i){var s=slots[i%perPage];if(i>0&&i%perPage==0)doc.addPage();
+var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+c.getContext('2d').drawImage(im,0,0);
+var ratio=Math.min(s[2]/im.width,s[3]/im.height),w=im.width*ratio,h=im.height*ratio;
+doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',s[0]+(s[2]-w)/2,s[1]+(s[3]-h)/2,w,h);});
+doc.save('tasknest-photos.pdf');out.textContent='PDF taiyaar hai — '+imgs.length+' photo, download ho gaya.';}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

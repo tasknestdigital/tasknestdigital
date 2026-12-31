@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo / Signature Resize (KB me) — Free Online Tool | TaskNest</title><meta name="description" content="Exam form ke liye photo ya signature ko exact pixel size aur KB limit ke andar karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Photo / Signature Resize (KB me)</h1><p>Exam form ke liye photo ya signature ko exact pixel size aur KB limit ke andar karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Photo / Signature chunein<input type="file" id="file" accept="image/*"></label>
+<label>Preset<select id="preset" onchange="applyPreset()">
+<option value="200,230,50">Exam Photo — 200×230 px, 50 KB tak</option>
+<option value="140,60,20">Signature — 140×60 px, 20 KB tak</option>
+<option value="413,531,100">Passport Photo — 413×531 px, 100 KB tak</option>
+<option value="600,600,100">Square Photo — 600×600 px, 100 KB tak</option>
+<option value="0,0,0">Apna size khud bharein</option></select></label>
+<div class="row3"><div><label>Width (px)<input type="number" id="w" value="200"></label></div>
+<div><label>Height (px)<input type="number" id="h" value="230"></label></div>
+<div><label>Max Size (KB)<input type="number" id="kb" value="50"></label></div></div>
+<p><button class="btn" onclick="process()">Resize Karein</button></p>
+<div class="out" id="out" style="display:none"></div>
+<p><img id="prev" style="max-width:260px;border:1px solid var(--line);border-radius:12px"></p>
+<button class="btn blue" id="dl" style="display:none">Download Karein</button>
+</div>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+var img=null,resultURL='';
+file.onchange=function(){if(file.files[0])loadImg(file.files[0],function(i){img=i;out.style.display='block';out.textContent='Original: '+i.width+'×'+i.height+' px, '+(file.files[0].size/1024).toFixed(1)+' KB';});};
+function applyPreset(){var p=preset.value.split(',').map(Number);if(p[0]){w.value=p[0];h.value=p[1];kb.value=p[2];}}
+function process(){if(!img){alert('Pehle photo chunein');return;}
+var W=+w.value,H=+h.value,target=+kb.value*1024;
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,W,H);
+var scale=Math.max(W/img.width,H/img.height),dw=img.width*scale,dh=img.height*scale;
+x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+var q=0.95,url=c.toDataURL('image/jpeg',q);
+while(url.length*0.75>target&&q>0.1){q-=0.05;url=c.toDataURL('image/jpeg',q);}
+resultURL=url;prev.src=url;dl.style.display='inline-block';
+out.style.display='block';out.textContent='Taiyaar: '+W+'×'+H+' px, lagbhag '+Math.round(url.length*0.75/1024)+' KB';}
+dl.onclick=function(){downloadURL(resultURL,'resized-photo.jpg');};
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aadhaar / PAN Card Print — Free Online Tool | TaskNest</title><meta name="description" content="Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Aadhaar / PAN Card Print</h1><p>Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox noprint">
+<div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*"></label></div>
+<div><label>Card ka BACK photo<input type="file" id="back" accept="image/*"></label></div></div>
+<label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
+<option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
+<p><button class="btn" onclick="draw()">Layout Banayein</button>
+<button class="btn orange" onclick="window.print()">Print Karein</button>
+<button class="btn blue" onclick="dlSheet()">Photo Download</button></p>
+</div>
+<p style="text-align:center"><canvas id="cv" class="preview" width="1240" height="1754" style="width:min(620px,100%)"></canvas></p>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+var fImg=null,bImg=null;
+front.onchange=function(){if(front.files[0])loadImg(front.files[0],function(i){fImg=i;draw();});};
+back.onchange=function(){if(back.files[0])loadImg(back.files[0],function(i){bImg=i;draw();});};
+layout.onchange=draw;
+function draw(){var cv=document.getElementById('cv'),x=cv.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
+var w,h,y1,y2;
+if(layout.value=='pvc'){w=1011;h=638;y1=180;y2=900;}else{w=1120;h=706;y1=90;y2=880;}
+var px=(1240-w)/2;
+[[fImg,y1,'FRONT'],[bImg,y2,'BACK']].forEach(function(pair){
+x.strokeStyle='#999';x.setLineDash([8,6]);x.strokeRect(px,pair[1],w,h);x.setLineDash([]);
+if(pair[0])x.drawImage(pair[0],px,pair[1],w,h);
+else{x.fillStyle='#888';x.font='42px sans-serif';x.textAlign='center';x.fillText(pair[2]+' photo yahan aayegi',620,pair[1]+h/2);}});}
+function dlSheet(){downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'card-print.jpg');}
+draw();
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

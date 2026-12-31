@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passport Photo Maker — Free Online Tool | TaskNest</title><meta name="description" content="Customer ki photo se passport size photo (35×45 mm) aur print sheet banayein — crop, zoom aur copies set karke.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Passport Photo Maker</h1><p>Customer ki photo se passport size photo (35×45 mm) aur print sheet banayein — crop, zoom aur copies set karke.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<div class="row"><div><label>Zoom<input type="range" id="zoom" min="50" max="300" value="100"></label>
+<label>Left / Right<input type="range" id="ox" min="-200" max="200" value="0"></label>
+<label>Up / Down<input type="range" id="oy" min="-200" max="200" value="0"></label></div>
+<div><label>Brightness<input type="range" id="br" min="50" max="150" value="100"></label>
+<label>Contrast<input type="range" id="ct" min="50" max="150" value="100"></label>
+<label>Sheet me copies<select id="copies"><option>4</option><option selected>8</option><option>6</option><option>12</option></select></label></div></div>
+<p><canvas id="cv" class="preview" width="413" height="531" style="width:207px"></canvas></p>
+<button class="btn" onclick="dlSingle()">Single Photo Download</button>
+<button class="btn blue" onclick="dlSheet()">Print Sheet Download (A4)</button>
+<button class="btn orange" onclick="printSheet()">Sheet Print Karein</button>
+</div>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+var img=null,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+file.onchange=function(){if(file.files[0])loadImg(file.files[0],function(i){img=i;draw();});};
+['zoom','ox','oy','br','ct'].forEach(function(id){document.getElementById(id).oninput=draw;});
+function draw(){ctx.fillStyle='#fff';ctx.fillRect(0,0,413,531);if(!img)return;
+ctx.filter='brightness('+br.value+'%) contrast('+ct.value+'%)';
+var z=zoom.value/100,scale=Math.max(413/img.width,531/img.height)*z;
+var w=img.width*scale,h=img.height*scale;
+ctx.drawImage(img,(413-w)/2+ +ox.value,(531-h)/2+ +oy.value,w,h);ctx.filter='none';}
+function sheetCanvas(){var n=+copies.value,cols=n<=4?2:(n<=6?3:4),rows=Math.ceil(n/cols);
+var c=document.createElement('canvas');c.width=2480;c.height=3508;var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);var pw=413,ph=531,gap=40,sx=120,sy=120,k=0;
+for(var r=0;r<rows;r++)for(var col=0;col<cols&&k<n;col++,k++){
+x.drawImage(cv,sx+col*(pw+gap),sy+r*(ph+gap));x.strokeStyle='#bbb';x.strokeRect(sx+col*(pw+gap),sy+r*(ph+gap),pw,ph);}
+return c;}
+function dlSingle(){downloadURL(cv.toDataURL('image/jpeg',0.95),'passport-photo.jpg');}
+function dlSheet(){downloadURL(sheetCanvas().toDataURL('image/jpeg',0.95),'passport-sheet.jpg');}
+function printSheet(){var w=window.open('');w.document.write('<img src="'+sheetCanvas().toDataURL()+'" style="width:100%">');w.document.close();w.focus();setTimeout(function(){w.print();},400);}
+draw();
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

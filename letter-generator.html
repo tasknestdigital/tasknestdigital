@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application / Letter Generator — Free Online Tool | TaskNest</title><meta name="description" content="School chhutti, bank, ration card aadi ke liye Hindi application taiyaar karke print karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Application / Letter Generator</h1><p>School chhutti, bank, ration card aadi ke liye Hindi application taiyaar karke print karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox noprint">
+<label>Application kis ke liye?<select id="tpl" onchange="fill()">
+<option value="school">School me chhutti ke liye</option>
+<option value="bank">Bank me account / passbook ke liye</option>
+<option value="ration">Ration card me naam jodne ke liye</option>
+<option value="panchayat">Gram Panchayat / Mukhiya ko</option>
+<option value="custom">Apna khud likhein</option></select></label>
+<div class="row"><div><label>Aapka naam<input id="lname" placeholder="Poora naam" oninput="fill()"></label></div>
+<div><label>Gaon / Shahar, Jila<input id="lplace" placeholder="Jaise Rampur, Patna" oninput="fill()"></label></div></div>
+<label>Mobile number<input id="lmobile" placeholder="10 digit" oninput="fill()"></label>
+<p><button class="btn orange" onclick="window.print()">Print Karein</button></p>
+</div>
+<div class="info" id="letter" style="white-space:pre-wrap;font-size:17px;max-width:800px;margin:22px auto"></div>
+<script>
+var T={
+school:{to:'Seva me,\nShri Maan Pradhanadhyapak Mahoday,\n[School ka naam]',sub:'Vishay: Chhutti ke liye aavedan',body:'Mahoday,\nSavinay nivedan hai ki main aapke vidyalaya ka chhatra hoon. Ghar par zaruri kaam hone ke karan main kuch din vidyalaya nahi aa sakunga.\nAtah aapse nivedan hai ki kripya mujhe chhutti pradan karne ki kripa karein. Main aapka sada aabhari rahunga.'},
+bank:{to:'Seva me,\nShri Maan Shakha Prabandhak Mahoday,\n[Bank ka naam]',sub:'Vishay: Bank khata / passbook sambandhit aavedan',body:'Mahoday,\nSavinay nivedan hai ki mera khata aapki shakha me hai. Mujhe apne khate ke sambandh me sahayata chahiye. Kripya mera kaam karne ki kripa karein.\nMain aapka aabhari rahunga.'},
+ration:{to:'Seva me,\nShri Maan Prakhand Aapurti Padadhikari Mahoday',sub:'Vishay: Ration card me naam jodne ke liye aavedan',body:'Mahoday,\nSavinay nivedan hai ki hamare parivar ke ration card me naye sadasya ka naam jodna hai. Sabhi zaruri kagaj is aavedan ke saath lage hain.\nAtah aapse nivedan hai ki kripya naam jodne ki kripa karein.'},
+panchayat:{to:'Seva me,\nShri Maan Mukhiya Ji,\nGram Panchayat',sub:'Vishay: Aavedan patra',body:'Mahoday,\nSavinay nivedan hai ki main aapke panchayat ka nivasi hoon. Meri samasya par dhyan dekar samadhan karne ki kripa karein.\nMain aapka aabhari rahunga.'},
+custom:{to:'Seva me,\n[Naam / Pad]',sub:'Vishay: ',body:'Mahoday,\nSavinay nivedan hai ki…'}};
+function fill(){var t=T[tpl.value],today=new Date().toLocaleDateString('hi-IN');
+letter.textContent=t.to+'\n\n'+t.sub+'\n\n'+t.body+'\n\nDhanyavaad.\n\nAapka vishwaspaatra,\n'+(lname.value||'[Aapka naam]')+'\n'+(lplace.value||'[Gaon, Jila]')+'\nMobile: '+(lmobile.value||'')+'\nDinank: '+today;}
+fill();
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a><a class="card" href="pdf-tools.html"><div class="icon">📚</div><h3>PDF Merge / Split / Rotate</h3><p>Kai PDF jodein, PDF ke page alag karein, ya page ghumayein.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br><a href="pdf-to-image.html">PDF se Photo (JPG)</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>
