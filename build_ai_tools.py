@@ -11,7 +11,7 @@ PAGES = {}
 PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Background Badlein",
  "Photo ka background apne aap hatakar safed, neela ya koi rang lagayein — passport photo ke liye perfect. AI browser me chalta hai, photo upload nahi hoti.",
  f"""<div class="toolbox">
-<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <div class="row3"><div><label>Background rang<select id="bg" onchange="redraw()">
 <option value="#ffffff">Safed (White)</option><option value="#3b82f6">Neela (Blue)</option>
 <option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
@@ -24,7 +24,7 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label>
 <p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
 <div class="out" id="out" style="display:none"></div>
-<p><canvas id="cv" class="preview"></canvas></p>
+<p><canvas id="cv" class="preview" style="max-height:520px"></canvas></p>
 <button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
 <a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
 <p style="color:var(--mut)">Pehli baar AI model download hoga, isliye 1-2 minute lag sakte hain — progress % dikhta rahega. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
@@ -34,7 +34,14 @@ var img=null,personCanvas=null,origFile=null;
 var file=document.getElementById('file'),out=document.getElementById('out'),
 runBtn=document.getElementById('runBtn'),dl=document.getElementById('dl');
 function downloadURL(url,name){{var a=document.createElement('a');a.href=url;a.download=name;a.click();}}
-file.onchange=function(){{if(!file.files[0])return;origFile=file.files[0];
+file.onchange=async function(){{if(!file.files[0])return;origFile=file.files[0];
+if(/\.(heic|heif)$/i.test(origFile.name)){{out.style.display='block';
+out.textContent='HEIC photo ko JPG me badla ja raha hai…';
+try{{await new Promise(function(res,rej){{var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);}});
+var b=await heic2any({{blob:origFile,toType:'image/jpeg',quality:0.92}});
+origFile=Array.isArray(b)?b[0]:b;}}catch(e){{out.textContent='HEIC photo convert nahi ho payi.';return;}}}}
 var i=new Image();i.onload=function(){{img=i;personCanvas=null;
 var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;
 cv.getContext('2d').drawImage(i,0,0);
@@ -100,7 +107,7 @@ png?'photo-transparent.png':'photo-background.jpg');}}
 PAGES["auto-id-crop.html"] = page("Auto ID Card Crop — Card Apne Aap Crop",
  "Aadhaar, PAN, Voter card ki photo daalein — card ke kinare pehchankar apne aap crop aur saaf karega, PVC print ke liye taiyaar.",
  f"""<div class="toolbox">
-<label>Card ki photo chunein (front ya back)<input type="file" id="file" accept="image/*"></label>
+<label>Card ki photo chunein (front ya back)<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <div class="row3"><div><label>Kinara kitna kaatein (margin)<input type="range" id="margin" min="-30" max="60" value="8" oninput="process()"></label></div>
 <div><label>Brightness<input type="range" id="br" min="60" max="150" value="105" oninput="process()"></label></div>
 <div><label>Contrast<input type="range" id="ct" min="60" max="150" value="110" oninput="process()"></label></div></div>
@@ -146,7 +153,7 @@ function dlFile(){{downloadURL(document.getElementById('cv').toDataURL('image/jp
 PAGES["ocr-text.html"] = page("OCR — Photo se Text Nikalein aur Badlein",
  "Screenshot, document ya photo ka text apne aap pehchankar likhne layak banayein — Hindi aur English dono. Text badalkar copy ya download karein.",
  f"""<div class="toolbox">
-<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
 <option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label>
 <p><img id="prev" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></p>

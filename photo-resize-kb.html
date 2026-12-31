@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 <h1>Photo / Signature Resize (KB me)</h1><p class="lead">Exam form ke liye photo ya signature ko exact pixel size aur KB limit ke andar karein.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
-<label>Photo / Signature chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo / Signature chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <label>Preset<select id="preset" onchange="applyPreset()">
 <option value="200,230,50">Exam Photo — 200×230 px, 50 KB tak</option>
 <option value="140,60,20">Signature — 140×60 px, 20 KB tak</option>
@@ -88,7 +88,22 @@ a{text-decoration:none;color:inherit}
 </div>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 var img=null,resultURL='';
 file.onchange=function(){if(file.files[0])loadImg(file.files[0],function(i){img=i;out.style.display='block';out.textContent='Original: '+i.width+'×'+i.height+' px, '+(file.files[0].size/1024).toFixed(1)+' KB';});};

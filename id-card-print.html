@@ -71,8 +71,8 @@ a{text-decoration:none;color:inherit}
 <h1>Aadhaar / PAN Card Print</h1><p class="lead">Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox noprint">
-<div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*"></label></div>
-<div><label>Card ka BACK photo<input type="file" id="back" accept="image/*"></label></div></div>
+<div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
+<div><label>Card ka BACK photo<input type="file" id="back" accept="image/*,.heic,.heif"></label></div></div>
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
@@ -82,7 +82,22 @@ a{text-decoration:none;color:inherit}
 <p style="text-align:center"><canvas id="cv" class="preview" width="1240" height="1754" style="width:min(620px,100%)"></canvas></p>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 var fImg=null,bImg=null;
 front.onchange=function(){if(front.files[0])loadImg(front.files[0],function(i){fImg=i;draw();});};

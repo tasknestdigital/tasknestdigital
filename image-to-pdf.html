@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 <h1>Photo se PDF</h1><p class="lead">Kai photo ya scan ko ek PDF file me badlein — form upload aur print ke liye.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
-<label>Photos chunein<input type="file" id="files" accept="image/*" multiple></label>
+<label>Photos chunein<input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
 <label>Ek page par photo<select id="per"><option value="1">1 photo (poora A4)</option><option value="2">2 photo</option><option value="4">4 photo</option></select></label>
 <p><button class="btn" onclick="makePDF()">PDF Banayein</button></p>
 <div class="out" id="out" style="display:none"></div>
@@ -79,7 +79,22 @@ a{text-decoration:none;color:inherit}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 async function makePDF(){var list=[...files.files];if(!list.length){alert('Pehle photo chunein');return;}
 out.style.display='block';out.textContent='PDF ban raha hai…';

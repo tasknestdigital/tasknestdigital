@@ -79,7 +79,22 @@ a{text-decoration:none;color:inherit}
 </div>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 function getJobs(){try{return JSON.parse(localStorage.getItem('tasknestJobs')||'[]');}catch(e){return[];}}
 function setJobs(j){localStorage.setItem('tasknestJobs',JSON.stringify(j));}

@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 <h1>OCR — Photo se Text Nikalein aur Badlein</h1><p class="lead">Screenshot, document ya photo ka text apne aap pehchankar likhne layak banayein — Hindi aur English dono. Text badalkar copy ya download karein.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
-<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
 <option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label>
 <p><img id="prev" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></p>
@@ -85,7 +85,22 @@ a{text-decoration:none;color:inherit}
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 file.onchange=function(){if(file.files[0])prev.src=URL.createObjectURL(file.files[0]);};
 async function runOCR(){if(!file.files[0]){alert('Pehle photo chunein');return;}

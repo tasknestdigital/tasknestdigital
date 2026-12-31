@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 <h1>Photo Merge / Join</h1><p class="lead">Kai photo ko ek hi photo me jodein — Aadhaar front-back, document pages ya photo collage ke liye.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
-<label>Photos chunein (2 ya zyada)<input type="file" id="files" accept="image/*" multiple></label>
+<label>Photos chunein (2 ya zyada)<input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
 <div class="row3"><div><label>Direction<select id="dir"><option value="v">Upar–Neeche</option><option value="h">Side-by-Side</option><option value="g">Grid</option></select></label></div>
 <div><label>Gap (px)<input type="number" id="gap" value="20"></label></div>
 <div><label>Background<select id="bg"><option value="#ffffff">Safed</option><option value="#000000">Kala</option></select></label></div></div>
@@ -81,7 +81,22 @@ a{text-decoration:none;color:inherit}
 </div>
 <script>
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 
 var imgs=[];
 files.onchange=function(){imgs=[];var list=[...files.files];var done=0;

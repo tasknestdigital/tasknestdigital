@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 <h1>AI Background Remove — Photo ka Background Badlein</h1><p class="lead">Photo ka background apne aap hatakar safed, neela ya koi rang lagayein — passport photo ke liye perfect. AI browser me chalta hai, photo upload nahi hoti.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
-<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <div class="row3"><div><label>Background rang<select id="bg" onchange="redraw()">
 <option value="#ffffff">Safed (White)</option><option value="#3b82f6">Neela (Blue)</option>
 <option value="#ef4444">Laal (Red)</option><option value="#e5e7eb">Halka Grey</option>
@@ -84,7 +84,7 @@ a{text-decoration:none;color:inherit}
 <label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label>
 <p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
 <div class="out" id="out" style="display:none"></div>
-<p><canvas id="cv" class="preview"></canvas></p>
+<p><canvas id="cv" class="preview" style="max-height:520px"></canvas></p>
 <button class="btn blue" id="dl" style="display:none" onclick="dlFile()">Download Karein</button>
 <a class="btn orange" href="passport-photo.html">Passport Photo Banayein →</a>
 <p style="color:var(--mut)">Pehli baar AI model download hoga, isliye 1-2 minute lag sakte hain — progress % dikhta rahega. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
@@ -94,7 +94,14 @@ var img=null,personCanvas=null,origFile=null;
 var file=document.getElementById('file'),out=document.getElementById('out'),
 runBtn=document.getElementById('runBtn'),dl=document.getElementById('dl');
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-file.onchange=function(){if(!file.files[0])return;origFile=file.files[0];
+file.onchange=async function(){if(!file.files[0])return;origFile=file.files[0];
+if(/\.(heic|heif)$/i.test(origFile.name)){out.style.display='block';
+out.textContent='HEIC photo ko JPG me badla ja raha hai…';
+try{await new Promise(function(res,rej){var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+var b=await heic2any({blob:origFile,toType:'image/jpeg',quality:0.92});
+origFile=Array.isArray(b)?b[0]:b;}catch(e){out.textContent='HEIC photo convert nahi ho payi.';return;}}
 var i=new Image();i.onload=function(){img=i;personCanvas=null;
 var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;
 cv.getContext('2d').drawImage(i,0,0);

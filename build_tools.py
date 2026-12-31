@@ -139,7 +139,22 @@ TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi s
 
 DL = """
 function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
-function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+function isHeic(file){return /\\.(heic|heif)$/i.test(file.name||'')||file.type=='image/heic'||file.type=='image/heif';}
+function heicToJpeg(file){return new Promise(function(resolve,reject){
+function convert(){heic2any({blob:file,toType:'image/jpeg',quality:0.92}).then(function(b){
+resolve(Array.isArray(b)?b[0]:b);}).catch(reject);}
+if(window.heic2any){convert();return;}
+var sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+sc.onload=convert;sc.onerror=reject;document.head.appendChild(sc);});}
+function loadImg(file,cb){
+function show(blob){var img=new Image();
+img.onload=function(){cb(img)};
+img.onerror=function(){alert('Ye photo khul nahi payi. JPG/PNG photo try karein.');};
+img.src=URL.createObjectURL(blob);}
+if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
+alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
+else show(file);}
 """
 
 PAGES = {}
@@ -172,7 +187,7 @@ document.querySelectorAll('.tcard').forEach(function(d){{d.style.display=((activ
 PAGES["passport-photo.html"] = page("Passport Photo Maker",
  "Customer ki photo se passport size photo (35×45 mm) aur print sheet banayein — crop, zoom aur copies set karke.",
  f"""<div class="toolbox">
-<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <div class="row"><div><label>Zoom<input type="range" id="zoom" min="50" max="300" value="100"></label>
 <label>Left / Right<input type="range" id="ox" min="-200" max="200" value="0"></label>
 <label>Up / Down<input type="range" id="oy" min="-200" max="200" value="0"></label></div>
@@ -209,7 +224,7 @@ draw();
 PAGES["photo-resize-kb.html"] = page("Photo / Signature Resize (KB me)",
  "Exam form ke liye photo ya signature ko exact pixel size aur KB limit ke andar karein.",
  f"""<div class="toolbox">
-<label>Photo / Signature chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo / Signature chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <label>Preset<select id="preset" onchange="applyPreset()">
 <option value="200,230,50">Exam Photo — 200×230 px, 50 KB tak</option>
 <option value="140,60,20">Signature — 140×60 px, 20 KB tak</option>
@@ -245,7 +260,7 @@ dl.onclick=function(){{downloadURL(resultURL,'resized-photo.jpg');}};
 PAGES["image-merge.html"] = page("Photo Merge / Join",
  "Kai photo ko ek hi photo me jodein — Aadhaar front-back, document pages ya photo collage ke liye.",
  f"""<div class="toolbox">
-<label>Photos chunein (2 ya zyada)<input type="file" id="files" accept="image/*" multiple></label>
+<label>Photos chunein (2 ya zyada)<input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
 <div class="row3"><div><label>Direction<select id="dir"><option value="v">Upar–Neeche</option><option value="h">Side-by-Side</option><option value="g">Grid</option></select></label></div>
 <div><label>Gap (px)<input type="number" id="gap" value="20"></label></div>
 <div><label>Background<select id="bg"><option value="#ffffff">Safed</option><option value="#000000">Kala</option></select></label></div></div>
@@ -279,7 +294,7 @@ dl.onclick=function(){{downloadURL(document.getElementById('cv').toDataURL('imag
 PAGES["image-convert.html"] = page("Photo Convert / Edit",
  "Photo ka format badlein (JPG/PNG/WebP), ghumayein, black-white karein aur scan saaf karein.",
  f"""<div class="toolbox">
-<label>Photo chunein<input type="file" id="file" accept="image/*"></label>
+<label>Photo chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
 <div class="row3"><div><label>Format<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div>
 <div><label>Rotate<select id="rot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div>
 <div><label>Effect<select id="fx"><option value="">Normal</option><option value="grayscale(1)">Black & White</option><option value="grayscale(1) contrast(1.4)">Scan Saaf (B/W + Contrast)</option><option value="sepia(0.6)">Sepia</option></select></label></div></div>
@@ -305,7 +320,7 @@ function dlFile(){{var ext=fmt.value.split('/')[1];downloadURL(document.getEleme
 PAGES["image-to-pdf.html"] = page("Photo se PDF",
  "Kai photo ya scan ko ek PDF file me badlein — form upload aur print ke liye.",
  f"""<div class="toolbox">
-<label>Photos chunein<input type="file" id="files" accept="image/*" multiple></label>
+<label>Photos chunein<input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
 <label>Ek page par photo<select id="per"><option value="1">1 photo (poora A4)</option><option value="2">2 photo</option><option value="4">4 photo</option></select></label>
 <p><button class="btn" onclick="makePDF()">PDF Banayein</button></p>
 <div class="out" id="out" style="display:none"></div>
@@ -396,8 +411,8 @@ div.appendChild(b);thumbs.appendChild(div);}}}};
 PAGES["id-card-print.html"] = page("Aadhaar / PAN Card Print",
  "Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.",
  f"""<div class="toolbox noprint">
-<div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*"></label></div>
-<div><label>Card ka BACK photo<input type="file" id="back" accept="image/*"></label></div></div>
+<div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
+<div><label>Card ka BACK photo<input type="file" id="back" accept="image/*,.heic,.heif"></label></div></div>
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
