@@ -415,7 +415,7 @@ div.appendChild(b);thumbs.appendChild(div);}}}};
 
 # ---------- ID Card Print ----------
 PAGES["id-card-print.html"] = page("Aadhaar / PAN Card Print",
- "Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.",
+ "Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table par rakhe card ki photo bhi chalegi.",
  f"""<div class="toolbox noprint">
 <div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
 <div><label>Card ka BACK photo<input type="file" id="back" accept="image/*,.heic,.heif"></label></div></div>
@@ -426,7 +426,7 @@ PAGES["id-card-print.html"] = page("Aadhaar / PAN Card Print",
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
-<button class="btn orange" onclick="window.print()">Print Karein</button>
+<button class="btn orange" onclick="printLayout()">🖨️ Print Karein (sirf card)</button>
 <button class="btn blue" onclick="dlSheet()">Photo Download</button></p>
 </div>
 <p style="text-align:center"><canvas id="cv" class="preview" width="1240" height="1754" style="width:min(620px,100%)"></canvas></p>
@@ -475,6 +475,11 @@ x.strokeStyle='#999';x.setLineDash([8,6]);x.strokeRect(px,pair[1],w,h);x.setLine
 if(pair[0])x.drawImage(pair[0],px,pair[1],w,h);
 else{{x.fillStyle='#888';x.font='42px sans-serif';x.textAlign='center';x.fillText(pair[2]+' photo yahan aayegi',620,pair[1]+h/2);}}}});}}
 function dlSheet(){{downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'card-print.jpg');}}
+function printLayout(){{var w=window.open('');
+w.document.write('<html><head><title>Card Print</title><style>@page{{size:A4;margin:0}}'
++'body{{margin:0}}img{{width:210mm;height:297mm;display:block}}</style></head><body>'
++'<img src="'+document.getElementById('cv').toDataURL('image/png')+'"></body></html>');
+w.document.close();w.focus();setTimeout(function(){{w.print();}},500);}}
 draw();
 </script>""")
 

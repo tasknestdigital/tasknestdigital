@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aadhaar / PAN Card Print — Free Online Tool | TaskNest</title><meta name="description" content="Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.">
+<title>Aadhaar / PAN Card Print — Free Online Tool | TaskNest</title><meta name="description" content="Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table par rakhe card ki photo bhi chalegi.">
 <style>
 :root{--ink:#0f1e33;--blue:#0b4f9c;--orange:#ff7a1a;--green:#078a4b;--mut:#5b6b82;--line:#dbe4f0;--bg:#eef3f9}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -68,7 +68,7 @@ a{text-decoration:none;color:inherit}
 <aside class="sidebar"><h4>Print</h4><a class="side-link" href="qr-print.html"><span class="ic">🖨️</span>QR Se Print System</a><a class="side-link on" href="id-card-print.html"><span class="ic">🪪</span>Aadhaar / PAN Card Print</a><h4>AI Tools</h4><a class="side-link" href="background-remove.html"><span class="ic">✨</span>AI Background Remove</a><a class="side-link" href="auto-id-crop.html"><span class="ic">✂️</span>Auto ID Card Crop</a><a class="side-link" href="ocr-text.html"><span class="ic">🔍</span>OCR — Photo se Text</a><h4>Document</h4><a class="side-link" href="bill-maker.html"><span class="ic">🧾</span>Bill Maker</a><a class="side-link" href="resume-maker.html"><span class="ic">💼</span>Resume / Biodata Maker</a><a class="side-link" href="letter-generator.html"><span class="ic">✉️</span>Application / Letter Generator</a><h4>Photo</h4><a class="side-link" href="passport-photo.html"><span class="ic">📸</span>Passport Photo Maker</a><a class="side-link" href="photo-resize-kb.html"><span class="ic">🗜️</span>Photo / Signature Resize (KB me)</a><a class="side-link" href="image-merge.html"><span class="ic">🧩</span>Photo Merge / Join</a><a class="side-link" href="image-convert.html"><span class="ic">🎨</span>Photo Convert / Edit</a><h4>PDF</h4><a class="side-link" href="image-to-pdf.html"><span class="ic">📄</span>Photo se PDF</a><a class="side-link" href="pdf-tools.html"><span class="ic">📚</span>PDF Merge / Split / Rotate</a><a class="side-link" href="pdf-to-image.html"><span class="ic">🖼️</span>PDF se Photo (JPG)</a><h4>Utility</h4><a class="side-link" href="qr-generator.html"><span class="ic">🔳</span>QR Code Generator</a><a class="side-link" href="calculator.html"><span class="ic">🧮</span>Age / EMI / GST Calculator</a><a class="side-link" href="govt-links.html"><span class="ic">🏛️</span>Sarkari Portal Links</a></aside>
 <main class="main">
 <div class="crumb"><a href="index.html">Home</a> › <a href="tools.html">Cyber Cafe Tools</a></div>
-<h1>Aadhaar / PAN Card Print</h1><p class="lead">Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.</p>
+<h1>Aadhaar / PAN Card Print</h1><p class="lead">Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table par rakhe card ki photo bhi chalegi.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox noprint">
 <div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
@@ -80,7 +80,7 @@ a{text-decoration:none;color:inherit}
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
-<button class="btn orange" onclick="window.print()">Print Karein</button>
+<button class="btn orange" onclick="printLayout()">🖨️ Print Karein (sirf card)</button>
 <button class="btn blue" onclick="dlSheet()">Photo Download</button></p>
 </div>
 <p style="text-align:center"><canvas id="cv" class="preview" width="1240" height="1754" style="width:min(620px,100%)"></canvas></p>
@@ -147,6 +147,11 @@ x.strokeStyle='#999';x.setLineDash([8,6]);x.strokeRect(px,pair[1],w,h);x.setLine
 if(pair[0])x.drawImage(pair[0],px,pair[1],w,h);
 else{x.fillStyle='#888';x.font='42px sans-serif';x.textAlign='center';x.fillText(pair[2]+' photo yahan aayegi',620,pair[1]+h/2);}});}
 function dlSheet(){downloadURL(document.getElementById('cv').toDataURL('image/jpeg',0.95),'card-print.jpg');}
+function printLayout(){var w=window.open('');
+w.document.write('<html><head><title>Card Print</title><style>@page{size:A4;margin:0}'
++'body{margin:0}img{width:210mm;height:297mm;display:block}</style></head><body>'
++'<img src="'+document.getElementById('cv').toDataURL('image/png')+'"></body></html>');
+w.document.close();w.focus();setTimeout(function(){w.print();},500);}
 draw();
 </script>
 </main></div>
