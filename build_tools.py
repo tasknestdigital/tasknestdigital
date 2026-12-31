@@ -415,10 +415,14 @@ div.appendChild(b);thumbs.appendChild(div);}}}};
 
 # ---------- ID Card Print ----------
 PAGES["id-card-print.html"] = page("Aadhaar / PAN Card Print",
- "Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.",
+ "Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.",
  f"""<div class="toolbox noprint">
 <div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
 <div><label>Card ka BACK photo<input type="file" id="back" accept="image/*,.heic,.heif"></label></div></div>
+<div class="row"><div><label>Auto Crop (card apne aap katega)<select id="autocrop" onchange="redrawAll()">
+<option value="yes" selected>Haan — card crop karke lagayein</option>
+<option value="no">Nahi — poori photo lagayein</option></select></label></div>
+<div><label>Kinara (margin)<input type="range" id="margin" min="-20" max="50" value="6" oninput="redrawAll()"></label></div></div>
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
@@ -427,10 +431,40 @@ PAGES["id-card-print.html"] = page("Aadhaar / PAN Card Print",
 </div>
 <p style="text-align:center"><canvas id="cv" class="preview" width="1240" height="1754" style="width:min(620px,100%)"></canvas></p>
 <script>{DL}
-var fImg=null,bImg=null;
-front.onchange=function(){{if(front.files[0])loadImg(front.files[0],function(i){{fImg=i;draw();}});}};
-back.onchange=function(){{if(back.files[0])loadImg(back.files[0],function(i){{bImg=i;draw();}});}};
+var fImg=null,bImg=null,fRaw=null,bRaw=null;
+front.onchange=function(){{if(front.files[0])loadImg(front.files[0],function(i){{fRaw=i;redrawAll();}});}};
+back.onchange=function(){{if(back.files[0])loadImg(back.files[0],function(i){{bRaw=i;redrawAll();}});}};
 layout.onchange=draw;
+function autoCrop(img){{
+var sw=400,sh=Math.round(img.height*sw/img.width);
+var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+var d=sx.getImageData(0,0,sw,sh).data;
+var gray=new Float32Array(sw*sh),hist=new Array(256).fill(0);
+for(var i=0;i<sw*sh;i++){{var g=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+gray[i]=g;hist[Math.round(g)]++;}}
+var total=sw*sh,sum=0;for(var t=0;t<256;t++)sum+=t*hist[t];
+var sumB=0,wB=0,maxVar=0,thr=127;
+for(var t=0;t<256;t++){{wB+=hist[t];if(!wB)continue;var wF=total-wB;if(!wF)break;
+sumB+=t*hist[t];var mB=sumB/wB,mF=(sum-sumB)/wF;
+var v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){{maxVar=v;thr=t;}}}}
+var rowCount=new Array(sh).fill(0),colCount=new Array(sw).fill(0);
+for(var y=0;y<sh;y++)for(var x=0;x<sw;x++)if(gray[y*sw+x]>thr){{rowCount[y]++;colCount[x]++;}}
+function bounds(counts,size,total2){{var lo=0,hi=size-1;
+while(lo<size&&counts[lo]<total2*0.22)lo++;
+while(hi>0&&counts[hi]<total2*0.22)hi--;return[lo,hi];}}
+var yb=bounds(rowCount,sh,sw),xb=bounds(colCount,sw,sh);
+var m=+document.getElementById('margin').value,scale=img.width/sw;
+var X=Math.max(0,(xb[0]-m)*scale),Y=Math.max(0,(yb[0]-m)*scale);
+var W=Math.min(img.width-X,(xb[1]-xb[0]+2*m)*scale);
+var H=Math.min(img.height-Y,(yb[1]-yb[0]+2*m)*scale);
+var c=document.createElement('canvas');c.width=Math.round(W);c.height=Math.round(H);
+var ctx=c.getContext('2d');ctx.filter='brightness(104%) contrast(108%)';
+ctx.drawImage(img,X,Y,W,H,0,0,c.width,c.height);ctx.filter='none';return c;}}
+function redrawAll(){{
+var auto=document.getElementById('autocrop').value=='yes';
+fImg=fRaw?(auto?autoCrop(fRaw):fRaw):null;
+bImg=bRaw?(auto?autoCrop(bRaw):bRaw):null;draw();}}
 function draw(){{var cv=document.getElementById('cv'),x=cv.getContext('2d');
 x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
 var w,h,y1,y2;

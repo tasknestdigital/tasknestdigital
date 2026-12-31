@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aadhaar / PAN Card Print — Free Online Tool | TaskNest</title><meta name="description" content="Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.">
+<title>Aadhaar / PAN Card Print — Free Online Tool | TaskNest</title><meta name="description" content="Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.">
 <style>
 :root{--ink:#0f1e33;--blue:#0b4f9c;--orange:#ff7a1a;--green:#078a4b;--mut:#5b6b82;--line:#dbe4f0;--bg:#eef3f9}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -68,11 +68,15 @@ a{text-decoration:none;color:inherit}
 <aside class="sidebar"><h4>Print</h4><a class="side-link" href="qr-print.html"><span class="ic">🖨️</span>QR Se Print System</a><a class="side-link on" href="id-card-print.html"><span class="ic">🪪</span>Aadhaar / PAN Card Print</a><h4>AI Tools</h4><a class="side-link" href="background-remove.html"><span class="ic">✨</span>AI Background Remove</a><a class="side-link" href="auto-id-crop.html"><span class="ic">✂️</span>Auto ID Card Crop</a><a class="side-link" href="ocr-text.html"><span class="ic">🔍</span>OCR — Photo se Text</a><h4>Document</h4><a class="side-link" href="bill-maker.html"><span class="ic">🧾</span>Bill Maker</a><a class="side-link" href="resume-maker.html"><span class="ic">💼</span>Resume / Biodata Maker</a><a class="side-link" href="letter-generator.html"><span class="ic">✉️</span>Application / Letter Generator</a><h4>Photo</h4><a class="side-link" href="passport-photo.html"><span class="ic">📸</span>Passport Photo Maker</a><a class="side-link" href="photo-resize-kb.html"><span class="ic">🗜️</span>Photo / Signature Resize (KB me)</a><a class="side-link" href="image-merge.html"><span class="ic">🧩</span>Photo Merge / Join</a><a class="side-link" href="image-convert.html"><span class="ic">🎨</span>Photo Convert / Edit</a><h4>PDF</h4><a class="side-link" href="image-to-pdf.html"><span class="ic">📄</span>Photo se PDF</a><a class="side-link" href="pdf-tools.html"><span class="ic">📚</span>PDF Merge / Split / Rotate</a><a class="side-link" href="pdf-to-image.html"><span class="ic">🖼️</span>PDF se Photo (JPG)</a><h4>Utility</h4><a class="side-link" href="qr-generator.html"><span class="ic">🔳</span>QR Code Generator</a><a class="side-link" href="calculator.html"><span class="ic">🧮</span>Age / EMI / GST Calculator</a><a class="side-link" href="govt-links.html"><span class="ic">🏛️</span>Sarkari Portal Links</a></aside>
 <main class="main">
 <div class="crumb"><a href="index.html">Home</a> › <a href="tools.html">Cyber Cafe Tools</a></div>
-<h1>Aadhaar / PAN Card Print</h1><p class="lead">Card ke front aur back photo ko A4 page par asli PVC card size (85.6×54 mm) me print layout banayein.</p>
+<h1>Aadhaar / PAN Card Print</h1><p class="lead">Card ki photo daalein — card apne aap crop hokar A4 page par asli PVC size (85.6×54 mm) me print layout banega. Table/mेज par rakhe card ki photo bhi chalegi.</p>
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox noprint">
 <div class="row"><div><label>Card ka FRONT photo<input type="file" id="front" accept="image/*,.heic,.heif"></label></div>
 <div><label>Card ka BACK photo<input type="file" id="back" accept="image/*,.heic,.heif"></label></div></div>
+<div class="row"><div><label>Auto Crop (card apne aap katega)<select id="autocrop" onchange="redrawAll()">
+<option value="yes" selected>Haan — card crop karke lagayein</option>
+<option value="no">Nahi — poori photo lagayein</option></select></label></div>
+<div><label>Kinara (margin)<input type="range" id="margin" min="-20" max="50" value="6" oninput="redrawAll()"></label></div></div>
 <label>Layout<select id="layout"><option value="pvc">PVC size (85.6×54 mm) — lamination ke liye</option>
 <option value="big">Bada size (A4 par aadha-aadha)</option></select></label>
 <p><button class="btn" onclick="draw()">Layout Banayein</button>
@@ -99,10 +103,40 @@ if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
 alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
 else show(file);}
 
-var fImg=null,bImg=null;
-front.onchange=function(){if(front.files[0])loadImg(front.files[0],function(i){fImg=i;draw();});};
-back.onchange=function(){if(back.files[0])loadImg(back.files[0],function(i){bImg=i;draw();});};
+var fImg=null,bImg=null,fRaw=null,bRaw=null;
+front.onchange=function(){if(front.files[0])loadImg(front.files[0],function(i){fRaw=i;redrawAll();});};
+back.onchange=function(){if(back.files[0])loadImg(back.files[0],function(i){bRaw=i;redrawAll();});};
 layout.onchange=draw;
+function autoCrop(img){
+var sw=400,sh=Math.round(img.height*sw/img.width);
+var sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+var sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+var d=sx.getImageData(0,0,sw,sh).data;
+var gray=new Float32Array(sw*sh),hist=new Array(256).fill(0);
+for(var i=0;i<sw*sh;i++){var g=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+gray[i]=g;hist[Math.round(g)]++;}
+var total=sw*sh,sum=0;for(var t=0;t<256;t++)sum+=t*hist[t];
+var sumB=0,wB=0,maxVar=0,thr=127;
+for(var t=0;t<256;t++){wB+=hist[t];if(!wB)continue;var wF=total-wB;if(!wF)break;
+sumB+=t*hist[t];var mB=sumB/wB,mF=(sum-sumB)/wF;
+var v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){maxVar=v;thr=t;}}
+var rowCount=new Array(sh).fill(0),colCount=new Array(sw).fill(0);
+for(var y=0;y<sh;y++)for(var x=0;x<sw;x++)if(gray[y*sw+x]>thr){rowCount[y]++;colCount[x]++;}
+function bounds(counts,size,total2){var lo=0,hi=size-1;
+while(lo<size&&counts[lo]<total2*0.22)lo++;
+while(hi>0&&counts[hi]<total2*0.22)hi--;return[lo,hi];}
+var yb=bounds(rowCount,sh,sw),xb=bounds(colCount,sw,sh);
+var m=+document.getElementById('margin').value,scale=img.width/sw;
+var X=Math.max(0,(xb[0]-m)*scale),Y=Math.max(0,(yb[0]-m)*scale);
+var W=Math.min(img.width-X,(xb[1]-xb[0]+2*m)*scale);
+var H=Math.min(img.height-Y,(yb[1]-yb[0]+2*m)*scale);
+var c=document.createElement('canvas');c.width=Math.round(W);c.height=Math.round(H);
+var ctx=c.getContext('2d');ctx.filter='brightness(104%) contrast(108%)';
+ctx.drawImage(img,X,Y,W,H,0,0,c.width,c.height);ctx.filter='none';return c;}
+function redrawAll(){
+var auto=document.getElementById('autocrop').value=='yes';
+fImg=fRaw?(auto?autoCrop(fRaw):fRaw):null;
+bImg=bRaw?(auto?autoCrop(bRaw):bRaw):null;draw();}
 function draw(){var cv=document.getElementById('cv'),x=cv.getContext('2d');
 x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
 var w,h,y1,y2;
