@@ -623,7 +623,7 @@ if(gtype.value=='add'){{base=a;tax=a*p/100;total=a+tax;}}
 else{{total=a;base=a*100/(100+p);tax=total-base;}}
 gstOut.style.display='block';
 gstOut.innerHTML='Asli rakam: ₹'+base.toFixed(2)+'<br>GST: ₹'+tax.toFixed(2)+'<br>Kul: ₹'+total.toFixed(2);}}
-</script>""")
+</script>""", badge="")
 
 # ---------- Letter Generator ----------
 PAGES["letter-generator.html"] = page("Application / Letter Generator",
