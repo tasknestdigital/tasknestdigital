@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskNest QR Print — QR Scan Karke Print — Free Online Tool | TaskNest</title><meta name="description" content="Customer dukaan ka QR scan kare, phone se file bheje, payment kare aur print apne aap nikle — bina WhatsApp, bina pen drive.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>TaskNest QR Print — QR Scan Karke Print</h1><p>Customer dukaan ka QR scan kare, phone se file bheje, payment kare aur print apne aap nikle — bina WhatsApp, bina pen drive.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="steps">
+<div class="step"><div class="num">1</div><h3>Customer QR scan kare</h3><p>Dukaan counter par laga QR phone camera se scan kare. Koi app nahi chahiye.</p></div>
+<div class="step"><div class="num">2</div><h3>File bheje aur payment kare</h3><p>PDF/photo upload kare, Black-White ya Colour, page aur copy chune, UPI ya counter par payment kare.</p></div>
+<div class="step"><div class="num">3</div><h3>Print apne aap nikle</h3><p>Job seedha dukaan ke dashboard par aayega. Print Agent judne par printer apne aap print karega aur file delete ho jayegi.</p></div>
+</div>
+
+<div class="toolbox" style="margin-top:26px">
+<h2>Apni dukaan ka QR Poster banayein</h2>
+<p class="sub">Detail bharein, QR poster taiyaar ho jayega. Print karke counter par lagayein.</p>
+<div class="row"><div><label>Dukaan ka naam<input id="shop" value="TaskNest"></label></div>
+<div><label>UPI ID (payment ke liye)<input id="upi" placeholder="naam@upi"></label></div></div>
+<div class="row3"><div><label>Black-White print (₹/page)<input type="number" id="bw" value="5"></label></div>
+<div><label>Colour print (₹/page)<input type="number" id="color" value="10"></label></div>
+<div><label>Photo print (₹)<input type="number" id="photo" value="30"></label></div></div>
+<p><button class="btn" onclick="makePoster()">QR Poster Banayein</button>
+<button class="btn orange" id="pr" style="display:none" onclick="window.print()">Poster Print Karein</button></p>
+<div id="poster" style="text-align:center;border:3px dashed var(--blue);border-radius:20px;padding:28px;display:none"></div>
+</div>
+
+<div class="info" style="margin-top:26px">
+<h2>System kaise kaam karega?</h2>
+<p><b>Customer page:</b> QR scan karne par <b>print-upload</b> page khulta hai — file, print setting aur payment wahi hota hai.</p>
+<p><b>Dukaan dashboard:</b> <a href="shop-dashboard.html" style="color:var(--blue);font-weight:800">Shop Dashboard</a> par saare print job dikhte hain — print karein, done mark karein.</p>
+<p><b>Auto-print:</b> Dukaan ke Windows PC par chhota sa <b>Print Agent</b> chalega jo job aate hi printer se print nikaal dega aur file delete kar dega. Agent ki file website ke GitHub repo me <b>print-agent</b> folder me hai.</p>
+<p><b>Cloud jodna:</b> Customer ke phone se dukaan ke PC tak file pahunchane ke liye free Firebase backend judna hai. Wo judte hi ye poora system live kaam karega — abhi demo mode me ek hi device par test ho sakta hai.</p>
+<p><a class="btn blue" href="print-upload.html?shop=TaskNest&bw=5&color=10&photo=30">Customer Page Demo Dekhein</a>
+<a class="btn" href="shop-dashboard.html">Shop Dashboard Dekhein</a></p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function makePoster(){var base=location.origin+location.pathname.replace(/[^/]*$/,'');
+var link=base+'print-upload.html?shop='+encodeURIComponent(shop.value)
++'&upi='+encodeURIComponent(upi.value)+'&bw='+bw.value+'&color='+color.value+'&photo='+photo.value;
+poster.style.display='block';
+poster.innerHTML='<h2 style="color:var(--blue)">'+shop.value+'</h2><p style="font-size:19px;font-weight:800">📷 QR Scan Karke Print Nikalein</p>'
++'<div id="qrbox" style="display:flex;justify-content:center;padding:10px"></div>'
++'<p>Black-White ₹'+bw.value+'/page • Colour ₹'+color.value+'/page • Photo ₹'+photo.value+'</p>'
++'<p style="color:var(--mut)">Phone se file bhejein, payment karein, print yahi milega.<br>WhatsApp / Pen Drive ki zarurat nahi.</p>';
+new QRCode(document.getElementById('qrbox'),{text:link,width:300,height:300});
+pr.style.display='inline-block';}
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>

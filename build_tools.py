@@ -6,6 +6,7 @@ import os
 WA = "https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye."
 
 TOOLS = [
+ ("qr-print","QR Se Print System","🖨️","Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.","Print"),
  ("passport-photo","Passport Photo Maker","📸","Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.","Photo"),
  ("photo-resize-kb","Photo / Signature Resize (KB me)","🗜️","Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.","Photo"),
  ("image-merge","Photo Merge / Join","🧩","Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.","Photo"),

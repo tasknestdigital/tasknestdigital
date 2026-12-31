@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Dashboard — Print Job — Free Online Tool | TaskNest</title><meta name="description" content="Customer ke bheje hue print job dekhein, print karein aur done mark karein.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Task<span>Nest</span></a>
+<nav><a href="tools.html" style="color:var(--orange)">🛠️ Cyber Cafe Tools</a><a href="services.html">Sabhi Services</a><a href="partner.html">Cyber Cafe Partner</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></nav>
+<a class="btn" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap"><div class="crumb" style="color:#cfe6ff"><a style="color:#fff" href="index.html">Home</a> › <a style="color:#fff" href="tools.html">Cyber Cafe Tools</a></div>
+<h1>Shop Dashboard — Print Job</h1><p>Customer ke bheje hue print job dekhein, print karein aur done mark karein.</p><span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi</span></div></div>
+<section><div class="wrap"><div class="toolbox">
+<div class="row"><div><button class="btn" onclick="render()">🔄 Job Refresh Karein</button></div>
+<div><button class="btn orange" onclick="clearDone()">Done Job Saaf Karein</button></div></div>
+<div class="out" id="summary"></div>
+<div id="jobs" style="margin-top:16px"></div>
+<p style="color:var(--mut)">Demo mode: abhi job isi browser me dikhte hain. Firebase cloud judne ke baad customer ke phone se bheja job seedha yahan aayega aur Print Agent apne aap print karega.</p>
+</div>
+<script>
+function downloadURL(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.click();}
+function loadImg(file,cb){var img=new Image();img.onload=function(){cb(img)};img.src=URL.createObjectURL(file);}
+
+function getJobs(){try{return JSON.parse(localStorage.getItem('tasknestJobs')||'[]');}catch(e){return[];}}
+function setJobs(j){localStorage.setItem('tasknestJobs',JSON.stringify(j));}
+function render(){var jobs=getJobs(),pend=jobs.filter(j=>j.status=='pending');
+var earn=jobs.filter(j=>j.status=='done').reduce((a,j)=>a+j.amount,0);
+summary.innerHTML='Pending job: <b>'+pend.length+'</b> • Kul job: <b>'+jobs.length+'</b> • Done se kamai: <b>₹'+earn+'</b>';
+jobsEl=document.getElementById('jobs');
+if(!jobs.length){jobsEl.innerHTML='<p>Abhi koi print job nahi aaya hai. Customer ko dukaan ka QR scan karwayein.</p>';return;}
+jobsEl.innerHTML=jobs.map(function(j,i){
+return '<div class="info" style="margin-bottom:12px"><b style="font-size:19px">'+j.token+'</b> — '+j.name
++(j.mobile?' ('+j.mobile+')':'')+'<br>📄 '+j.fileName+'<br>'
++(j.type=='bw'?'Black & White':j.type=='color'?'Colour':'Photo')+' • '+j.pages+' page • '+j.copies+' copy • <b>₹'+j.amount+'</b>'
++' • '+(j.pay=='upi'?'UPI payment':'Counter payment')+'<br><small>'+j.time+'</small><br>'
++'<span class="badge" style="background:'+(j.status=='done'?'#d9f5e5':'#fff4e5')+';color:var(--ink)">'+(j.status=='done'?'✅ Print ho gaya':'⏳ Pending')+'</span> '
++(j.data?'<button class="btn blue" onclick="printJob('+i+')">Print Karein</button> ':'')
++(j.status=='pending'?'<button class="btn" onclick="markDone('+i+')">Done Mark Karein</button>':'')
++'</div>';}).join('');}
+function printJob(i){var j=getJobs()[i];if(!j||!j.data)return;
+if(j.data.startsWith('data:application/pdf')){var w=window.open('');w.document.write('<iframe src="'+j.data+'" style="width:100%;height:100vh;border:0"></iframe>');w.document.close();}
+else{var w=window.open('');w.document.write('<img src="'+j.data+'" style="width:100%">');w.document.close();w.focus();setTimeout(function(){w.print();},500);}}
+function markDone(i){var jobs=getJobs();jobs[i].status='done';jobs[i].data='';setJobs(jobs);render();}
+function clearDone(){setJobs(getJobs().filter(j=>j.status!='done'));render();}
+render();setInterval(render,15000);
+</script>
+<h2 style="margin-top:44px">Doosre tools</h2><div class="grid">
+
+<a class="card" href="qr-print.html"><div class="icon">🖨️</div><h3>QR Se Print System</h3><p>Customer QR scan karke phone se file bheje, payment kare aur print nikle — dukaan ka QR poster, customer page aur dashboard.</p></a><a class="card" href="passport-photo.html"><div class="icon">📸</div><h3>Passport Photo Maker</h3><p>Photo upload karke passport size photo aur 4/6/8/12 copy wali print sheet banayein.</p></a><a class="card" href="photo-resize-kb.html"><div class="icon">🗜️</div><h3>Photo / Signature Resize (KB me)</h3><p>Exam form ke liye photo/signature ko exact size (px) aur KB me chhota karein.</p></a><a class="card" href="image-merge.html"><div class="icon">🧩</div><h3>Photo Merge / Join</h3><p>Kai photo ko ek photo me jodein — upar-neeche, side-by-side ya grid me.</p></a><a class="card" href="image-convert.html"><div class="icon">🎨</div><h3>Photo Convert / Edit</h3><p>JPG/PNG/WebP badlein, rotate, flip, black-white, brightness-contrast theek karein.</p></a><a class="card" href="image-to-pdf.html"><div class="icon">📄</div><h3>Photo se PDF</h3><p>Kai photo/scan ko ek PDF file me badlein, A4 size me.</p></a>
+</div></div></section>
+<footer><div class="wrap"><div class="fgrid">
+<div><b style="color:#fff;font-size:21px">TaskNest Digital Service</b><br>Cyber cafe ke sabhi kaam ek website par.<br>WhatsApp: +91 9776986830<br>Email: support@tasknest.me</div>
+<div><b style="color:#fff">Lokpriya Tools</b><br><a href="qr-print.html">QR Se Print System</a><br><a href="passport-photo.html">Passport Photo Maker</a><br><a href="photo-resize-kb.html">Photo / Signature Resize (KB me)</a><br><a href="image-merge.html">Photo Merge / Join</a><br><a href="image-convert.html">Photo Convert / Edit</a><br><a href="image-to-pdf.html">Photo se PDF</a><br><a href="pdf-tools.html">PDF Merge / Split / Rotate</a><br></div>
+<div><b style="color:#fff">Sabhi Tools</b><br><a href="tools.html">Tools Home</a><br><a href="govt-links.html">Sarkari Portal Links</a><br><a href="partner.html">Cyber Cafe Partner</a></div>
+<div><b style="color:#fff">Company</b><br><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a><br><a href="disclaimer.html">Disclaimer</a></div></div>
+<p><small>Saare tools aapke browser me chalte hain — photo/PDF server par upload nahi hoti. TaskNest ek private digital seva hai, sarkari website nahi. OTP/password kabhi share na karein.</small></p>
+</div></footer>
+<a class="btn float" target="_blank" href="https://wa.me/919776986830?text=Namaste%20TaskNest%2C%20mujhe%20cyber%20cafe%20tools%20ki%20jankari%20chahiye.">💬 WhatsApp Karein</a>
+</body></html>
