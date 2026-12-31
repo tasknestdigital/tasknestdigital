@@ -72,14 +72,20 @@ a{text-decoration:none;color:inherit}
 <span class="badge">🔒 File browser me hi process hoti hai — server par upload nahi hoti</span>
 <div class="toolbox">
 <label>Photo / Screenshot chunein<input type="file" id="file" accept="image/*,.heic,.heif"></label>
-<label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
-<option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label>
+<div class="row"><div><label>Bhasha<select id="lang"><option value="eng+hin">Hindi + English</option>
+<option value="eng">Sirf English</option><option value="hin">Sirf Hindi</option></select></label></div>
+<div><label>Layout<select id="layoutMode">
+<option value="doc" selected>Document jaisa (question paper / letter)</option>
+<option value="plain">Saada text (ek ke baad ek line)</option></select></label></div></div>
 <p><img id="prev" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></p>
 <p><button class="btn" id="runBtn" onclick="runOCR()">🔍 Text Pehchanein (OCR)</button></p>
 <div class="out" id="out" style="display:none"></div>
 <label>Nikla hua text (badal sakte hain)<textarea id="text" rows="12" placeholder="OCR ke baad text yahan aayega…"></textarea></label>
 <p><button class="btn blue" onclick="copyText()">Text Copy Karein</button>
-<button class="btn orange" onclick="dlText()">Text File Download</button></p>
+<button class="btn orange" onclick="dlText()">Text File Download</button>
+<button class="btn" onclick="printDoc()">🖨️ Document Print Karein</button></p>
+<h3>Document Preview (print me aisa aayega)</h3>
+<div class="info" id="docPrev" style="white-space:pre-wrap;font-size:16px;line-height:1.9;min-height:120px">OCR ke baad document yahan dikhega…</div>
 <p style="color:var(--mut)">Pehli baar Hindi/English model load hone me samay lagega. Photo server par upload nahi hoti.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -102,17 +108,62 @@ if(isHeic(file)){heicToJpeg(file).then(show).catch(function(){
 alert('HEIC photo convert nahi ho payi. Internet check karke dobara try karein.');});}
 else show(file);}
 
-file.onchange=function(){if(file.files[0])prev.src=URL.createObjectURL(file.files[0]);};
-async function runOCR(){if(!file.files[0]){alert('Pehle photo chunein');return;}
-out.style.display='block';out.textContent='🔍 Text pehchana ja raha hai…';runBtn.disabled=true;
-try{var res=await Tesseract.recognize(file.files[0],lang.value,{
-logger:function(m){if(m.status=='recognizing text')out.textContent='🔍 Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
-text.value=res.data.text.trim();
-out.textContent='✅ Text nikal gaya. Galti ho to upar box me theek karke copy/download karein.';
-}catch(e){out.textContent='OCR nahi ho paya. Internet check karke dobara try karein.';}
+var ocrFile=null;
+file.onchange=function(){if(!file.files[0])return;ocrFile=file.files[0];
+if(/\.(heic|heif)$/i.test(ocrFile.name)){heicToJpeg(ocrFile).then(function(b){
+ocrFile=b;prev.src=URL.createObjectURL(b);});}
+else prev.src=URL.createObjectURL(ocrFile);};
+function preprocess(fileBlob){return new Promise(function(resolve){
+var img=new Image();img.onload=function(){
+var scale=img.width<1600?2:1;
+var c=document.createElement('canvas');c.width=img.width*scale;c.height=img.height*scale;
+var x=c.getContext('2d');x.filter='grayscale(100%) contrast(135%) brightness(104%)';
+x.drawImage(img,0,0,c.width,c.height);x.filter='none';
+c.toBlob(function(b){resolve(b||fileBlob);},'image/png');};
+img.onerror=function(){resolve(fileBlob);};
+img.src=URL.createObjectURL(fileBlob);});}
+function layoutText(data){
+// line-by-line, jagah (x,y) ke hisaab se document jaisa layout banayein
+var lines=[];
+(data.blocks||[]).forEach(function(block){
+(block.paragraphs||[]).forEach(function(para){
+(para.lines||[]).forEach(function(line){
+var txt=(line.words||[]).map(function(w){return w.text;}).join(' ').trim();
+if(txt)lines.push({text:txt,x:line.bbox.x0,y:line.bbox.y0,h:line.bbox.y1-line.bbox.y0});});});});
+if(!lines.length)return data.text.trim();
+lines.sort(function(a,b){return a.y-b.y||a.x-b.x;});
+var minX=Math.min.apply(null,lines.map(function(l){return l.x;}));
+var out='',prevY=null;
+lines.forEach(function(l){
+if(prevY!==null&&l.y-prevY>l.h*2.1)out+='\n';
+var indent=Math.round((l.x-minX)/Math.max(l.h,1));
+if(indent>2)out+=' '.repeat(Math.min(indent*2,24));
+out+=l.text+'\n';prevY=l.y;});
+return out.trim();}
+async function runOCR(){if(!ocrFile){alert('Pehle photo chunein');return;}
+out.style.display='block';out.textContent='🔍 Photo saaf karke text pehchana ja raha hai…';
+runBtn.disabled=true;
+try{var clean=await preprocess(ocrFile);
+var worker=await Tesseract.createWorker(lang.value,1,{
+logger:function(m){if(m.status=='recognizing text')
+out.textContent='🔍 Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
+await worker.setParameters({preserve_interword_spaces:'1',
+tessedit_pageseg_mode:layoutMode.value=='doc'?'6':'3'});
+var res=await worker.recognize(clean);
+await worker.terminate();
+text.value=layoutMode.value=='doc'?layoutText(res.data):res.data.text.trim();
+docPrev.textContent=text.value;
+out.textContent='✅ Text nikal gaya, layout ke saath. Galti ho to box me theek karein — preview apne aap badlega.';
+}catch(e){console.error(e);
+out.textContent='OCR nahi ho paya. Internet check karke dobara try karein.';}
 runBtn.disabled=false;}
+text.addEventListener('input',function(){docPrev.textContent=text.value;});
 function copyText(){navigator.clipboard.writeText(text.value);out.style.display='block';out.textContent='✅ Text copy ho gaya.';}
 function dlText(){downloadURL(URL.createObjectURL(new Blob([text.value],{type:'text/plain'})),'tasknest-text.txt');}
+function printDoc(){var w=window.open('');
+w.document.write('<pre style="font-family:serif;font-size:16px;line-height:1.9;white-space:pre-wrap">'
++text.value.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>');
+w.document.close();w.focus();setTimeout(function(){w.print();},400);}
 </script>
 </main></div>
 <div class="appfoot"><b>TaskNest Digital Service</b> · WhatsApp: +91 9776986830 · Email: support@tasknest.me ·
