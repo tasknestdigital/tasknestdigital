@@ -21,7 +21,8 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <option value="isnet_fp16">Aur Best Quality (thoda slow)</option>
 <option value="isnet">Sabse Best (bada model, slow)</option></select></label></div>
 <div><label>Brightness<input type="range" id="br" min="60" max="140" value="100" oninput="redraw()"></label></div></div>
-<label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label>
+<div class="row"><div><label>Contrast<input type="range" id="ct" min="60" max="140" value="100" oninput="redraw()"></label></div>
+<div><label>Kinara Saaf (halo/fringe hatayein)<input type="range" id="edge" min="0" max="100" value="55" oninput="cleanEdge();redraw()"></label></div></div>
 <p><button class="btn" id="runBtn" onclick="runAI()">✨ AI se Background Hatayein</button></p>
 <div class="out" id="out" style="display:none"></div>
 <p><canvas id="cv" class="preview" style="max-height:520px"></canvas></p>
@@ -30,7 +31,7 @@ PAGES["background-remove.html"] = page("AI Background Remove — Photo ka Backgr
 <p style="color:var(--mut)">Pehli baar AI model download hoga, isliye 1-2 minute lag sakte hain — progress % dikhta rahega. Uske baad cache se tez chalega. Photo kisi server par nahi jaati.</p>
 </div>
 <script>
-var img=null,personCanvas=null,origFile=null;
+var img=null,personCanvas=null,cleanCanvas=null,origFile=null;
 var file=document.getElementById('file'),out=document.getElementById('out'),
 runBtn=document.getElementById('runBtn'),dl=document.getElementById('dl');
 function downloadURL(url,name){{var a=document.createElement('a');a.href=url;a.download=name;a.click();}}
@@ -47,7 +48,18 @@ var cv=document.getElementById('cv');cv.width=i.width;cv.height=i.height;
 cv.getContext('2d').drawImage(i,0,0);
 out.style.display='block';out.textContent='Photo taiyaar hai. Ab "AI se Background Hatayein" button dabayein.';}};
 i.src=URL.createObjectURL(origFile);}};
-function showResult(){{out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
+function cleanEdge(){{if(!personCanvas){{cleanCanvas=null;return;}}
+var amt=+document.getElementById('edge').value;
+if(!amt){{cleanCanvas=personCanvas;return;}}
+var c=document.createElement('canvas');c.width=personCanvas.width;c.height=personCanvas.height;
+var x=c.getContext('2d');x.drawImage(personCanvas,0,0);
+var id=x.getImageData(0,0,c.width,c.height),d=id.data;
+var cut=amt*1.1,gain=1+amt/55;
+for(var i=3;i<d.length;i+=4){{var a=(d[i]-cut)*gain;
+d[i]=a<0?0:(a>255?255:a);}}
+x.putImageData(id,0,0);cleanCanvas=c;}}
+function showResult(){{cleanEdge();
+out.textContent='✅ Background hat gaya! Rang chunein aur download karein.';
 dl.style.display='inline-block';redraw();}}
 async function runImgly(){{
 var mod=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
@@ -92,12 +104,13 @@ try{{await runFallback();showResult();}}
 catch(e2){{console.error(e2);
 out.textContent='❌ AI load nahi ho paya. Internet check karke page refresh karke dobara try karein.';}}}}
 runBtn.disabled=false;}}
-function redraw(){{if(!personCanvas)return;var cv=document.getElementById('cv'),x=cv.getContext('2d');
-cv.width=personCanvas.width;cv.height=personCanvas.height;
+function redraw(){{if(!personCanvas)return;var src=cleanCanvas||personCanvas;
+var cv=document.getElementById('cv'),x=cv.getContext('2d');
+cv.width=src.width;cv.height=src.height;
 var bg=document.getElementById('bg').value;
 if(bg!='transparent'){{x.fillStyle=bg;x.fillRect(0,0,cv.width,cv.height);}}
 x.filter='brightness('+document.getElementById('br').value+'%) contrast('+document.getElementById('ct').value+'%)';
-x.drawImage(personCanvas,0,0);x.filter='none';}}
+x.drawImage(src,0,0);x.filter='none';}}
 function dlFile(){{var png=document.getElementById('bg').value=='transparent';
 downloadURL(document.getElementById('cv').toDataURL(png?'image/png':'image/jpeg',0.97),
 png?'photo-transparent.png':'photo-background.jpg');}}
